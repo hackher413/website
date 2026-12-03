@@ -45,7 +45,7 @@ export default function ProjectsPage() {
                     {year} winners
                   </h2>
                 </div>
-                <RevealGrid className="grid items-start gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                <RevealGrid className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                   {group.projects.map((project, index) => (
                     <ProjectCard
                       key={project.name}
