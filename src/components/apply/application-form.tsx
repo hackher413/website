@@ -1,5 +1,6 @@
 "use client";
 
+import * as React from "react";
 import Link from "next/link";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm, type Resolver } from "react-hook-form";
@@ -26,6 +27,8 @@ type ApplyFormProps = {
   closedMessage?: string;
   /** Privacy one-liner under the required-fields note. */
   privacyNote?: string;
+  /** Shown while the form is editable - answers are not saved until submit. */
+  sessionWarning?: string;
   statusHref?: string;
   defaultValues?: ApplicationFormValues;
 };
@@ -50,14 +53,33 @@ function fieldSpan(field: { id: string; type: string }) {
   return FULL_WIDTH_TYPES.has(field.type) ? "sm:col-span-2" : "";
 }
 
+function isNextRedirectError(error: unknown): boolean {
+  return (
+    typeof error === "object" &&
+    error !== null &&
+    "digest" in error &&
+    typeof (error as { digest?: unknown }).digest === "string" &&
+    (error as { digest: string }).digest.startsWith("NEXT_REDIRECT")
+  );
+}
+
+function getErrorMessage(error: unknown): string {
+  if (error instanceof Error && error.message.trim()) {
+    return error.message;
+  }
+  return "Something went wrong submitting your application. Please try again.";
+}
+
 export function ApplyForm({
   onSubmit,
   disabled = false,
   closedMessage,
   privacyNote,
+  sessionWarning,
   statusHref = "/apply/status",
   defaultValues,
 }: ApplyFormProps) {
+  const [submitError, setSubmitError] = React.useState<string | null>(null);
   const form = useForm<ApplicationFormValues>({
     resolver: zodResolver(applicationSchema) as Resolver<ApplicationFormValues>,
     defaultValues: defaultValues ?? defaultApplicationValues,
@@ -69,8 +91,15 @@ export function ApplyForm({
   const { errors, isSubmitting } = form.formState;
 
   const submit = form.handleSubmit(async (values) => {
-    await onSubmit?.(values);
-    
+    setSubmitError(null);
+    try {
+      await onSubmit?.(values);
+    } catch (error) {
+      if (isNextRedirectError(error)) {
+        throw error;
+      }
+      setSubmitError(getErrorMessage(error));
+    }
   });
 
   return (
@@ -79,8 +108,26 @@ export function ApplyForm({
       noValidate
       className="flex max-w-3xl flex-col gap-12"
     >
+      {disabled && closedMessage ? (
+        <p
+          role="status"
+          className="rounded-lg border border-border bg-muted/40 px-4 py-3 text-sm text-muted-foreground text-pretty"
+        >
+          {closedMessage}
+        </p>
+      ) : null}
+
+      {!disabled && sessionWarning ? (
+        <p
+          role="note"
+          className="rounded-lg border border-honey/40 bg-honey-soft/60 px-4 py-3 text-sm text-brand text-pretty"
+        >
+          {sessionWarning}
+        </p>
+      ) : null}
+
       {applicationFormSections.map((section) => (
-        <FieldSet key={section.id}>
+        <FieldSet key={section.id} disabled={disabled}>
           <div>
             <FieldLegend className="text-xl font-semibold tracking-tight">
               {section.title}
@@ -105,9 +152,12 @@ export function ApplyForm({
       ))}
 
       <div className="flex flex-col gap-4 border-t border-border pt-6">
-        {disabled && closedMessage ? (
-          <p className="text-sm text-muted-foreground text-pretty">
-            {closedMessage}
+        {submitError ? (
+          <p
+            role="alert"
+            className="rounded-lg border border-destructive/30 bg-destructive/5 px-4 py-3 text-sm text-destructive text-pretty"
+          >
+            {submitError}
           </p>
         ) : null}
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">

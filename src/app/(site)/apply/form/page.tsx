@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { redirect } from "next/navigation";
 
 import { ApplyForm } from "@/components/apply/application-form";
 import { PageHeader } from "@/components/content";
@@ -17,13 +18,22 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
+const SESSION_WARNING =
+  "Finish this form in one sitting - answers and your resume upload are only saved when you submit. Refreshing or leaving early will lose your progress.";
+
 /**
  * Auth-gated apply form. Open/closed comes from `applyStatus` (same toggle as
  * marketing CTAs); submit is also rejected server-side when closed.
+ * Already-submitted apps are sent to the status page.
  */
 export default async function ApplyFormPage() {
   await requireUser();
   const application = await getApplication();
+
+  if (application && application.status !== "draft") {
+    redirect("/apply/status");
+  }
+
   const applicationFormValues = application
     ? mapApplicationToFormValues(application)
     : { ...defaultApplicationValues };
@@ -47,6 +57,7 @@ export default async function ApplyFormPage() {
           defaultValues={applicationFormValues}
           disabled={!submissionsOpen}
           closedMessage={applyStatus.deadline}
+          sessionWarning={SESSION_WARNING}
           privacyNote={applyPrivacyNote}
         />
       </Section>
