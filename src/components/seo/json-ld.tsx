@@ -42,8 +42,8 @@ export function OrganizationJsonLd() {
     eventStatus: event.isConcluded
       ? "https://schema.org/EventScheduled"
       : "https://schema.org/EventScheduled",
-    startDate: "2026-02-21",
-    endDate: "2026-02-22",
+    startDate: "2027-02-27",
+    endDate: "2027-02-28",
     location: {
       "@type": "Place",
       name: `${event.venue.name}, ${event.venue.org}`,

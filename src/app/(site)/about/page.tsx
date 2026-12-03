@@ -42,7 +42,7 @@ export default function AboutPage() {
 
       <CtaBand
         title="Come see what we mean."
-        description="The best way to understand Hack(H)er413 is to be there. Get on the list for 2027."
+        description="February 27-28, 2027 at UMass Amherst - open to all. Get on the list."
         primary={primaryCta}
       />
     </>

@@ -69,8 +69,8 @@ export const applySteps: ApplyStep[] = [
 ];
 
 export const applyEligibility = [
-  "Currently enrolled students, or those who graduated within the last 12 months.",
-  "Women and non-binary students - and the allies who support them.",
+  "Open to all students - every gender, major, and experience level.",
+  "Currently enrolled, or graduated within the last 12 months.",
+  "Our mission centers women and non-binary students; allies are warmly welcome.",
   "Beginners and first-time hackers are especially encouraged.",
-  "All majors and disciplines welcome - not just CS.",
 ];

@@ -5,8 +5,8 @@
 
 export const event = {
   /** Display date range for the current cycle. */
-  dates: "February 21-22, 2026",
-  year: 2026,
+  dates: "February 27-28, 2027",
+  year: 2027,
   duration: "24 hours",
   venue: {
     name: "Computer Science Building",
@@ -20,7 +20,7 @@ export const event = {
    */
   isConcluded: true,
   concludedMessage:
-    "Our 2026 hackathon has wrapped - thank you to everyone who joined us. Stay tuned for 2027!",
+    "February 27-28, 2027 at UMass Amherst - open to all. Applications opening soon.",
 } as const;
 
 export type EventStat = { value: string; label: string };

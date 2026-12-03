@@ -33,13 +33,13 @@ export const homeFeatures: HomeFeature[] = [
 export const homeMission = {
   title: "Technology is better when everyone helps build it.",
   body: [
-    "Our mission is to create a welcoming and inclusive environment for all women - cis and trans - and non-binary students of every ethnic, gender, socioeconomic, and educational background.",
+    "Hack(H)er413 is open to all. Our mission is to create a welcoming, inclusive space centered on women - cis and trans - and non-binary students of every ethnic, gender, socioeconomic, and educational background, with allies invited to build alongside them.",
     "We bring students together to innovate, learn, and feel safe while doing so - a weekend where taking creative risks is exactly the point.",
   ],
 };
 
 export const homeCta = {
-  title: "2026 is a wrap. 2027 is next.",
+  title: "February 27-28, 2027. Open to all.",
   description:
-    "Applications are closed for this year. Join the list and we'll email you the moment the next cycle opens.",
+    "Mark your calendar for Hack(H)er413 at UMass Amherst. Join the list and we'll email you the moment applications open.",
 };

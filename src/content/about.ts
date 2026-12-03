@@ -4,7 +4,7 @@
 
 export const aboutIntro = {
   title: "A front door to tech that feels like yours.",
-  lead: "Hack(H)er413 is a collegiate hackathon at UMass Amherst for women and non-binary students - open to allies who share the mission.",
+  lead: "Hack(H)er413 is a collegiate hackathon at UMass Amherst that is open to all - with a mission centered on women and non-binary students, and allies warmly welcome.",
 };
 
 export const aboutStory = {

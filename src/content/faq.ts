@@ -36,7 +36,7 @@ export const faq: FaqCategory[] = [
         question:
           "I don't identify as a woman or non-binary student. Can I still participate?",
         answer:
-          "Absolutely. While our mission centers women and non-binary students, everyone is encouraged to apply - allies are always welcome.",
+          "Yes - Hack(H)er413 is open to all students. Our mission centers women and non-binary students, and allies of every gender are warmly encouraged to apply and hack with us.",
       },
       {
         question: "Do I need experience to attend?",

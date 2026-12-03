@@ -80,7 +80,7 @@ export function HoneycombHero() {
           <p className="mt-6 max-w-sm text-base text-cream/80 text-pretty sm:mt-8 sm:text-lg">
             {event.isConcluded
               ? event.concludedMessage
-              : "UMass Amherst · women & gender minorities in tech · beginners welcome"}
+              : "February 27-28, 2027 · UMass Amherst · open to all · beginners welcome"}
           </p>
 
           <div className="pointer-events-auto mt-8 animate-hero-cta sm:mt-10">

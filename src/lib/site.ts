@@ -11,9 +11,9 @@ export const siteConfig = {
   name: "Hack(H)er413",
   shortName: "HH413",
   url: "https://www.hackher413.com",
-  tagline: "Where women and gender minorities build in tech.",
+  tagline: "Open to all. Built so women and gender minorities thrive in tech.",
   description:
-    "Hack(H)er413 is a collegiate hackathon at UMass Amherst creating a welcoming, inclusive space for women and gender minorities to innovate, learn, and feel safe while doing so.",
+    "Hack(H)er413 is a collegiate hackathon at UMass Amherst open to all students - with a mission to create a welcoming space for women and gender minorities to innovate, learn, and feel safe while doing so.",
   social: {
     instagram: "https://www.instagram.com/hackher413/",
     linkedin: "https://www.linkedin.com/company/hackher413/",
