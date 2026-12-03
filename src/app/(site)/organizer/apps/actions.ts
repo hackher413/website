@@ -199,6 +199,36 @@ export async function bulkUpdateApplicationStatus(
   return { updated: updated.length };
 }
 
+/**
+ * Previous / next ids in the same organizer queue order as the list page.
+ * Returns null neighbors when the current app is not in that filtered set.
+ */
+export async function getAdjacentApplicationIds(
+  applicationId: string,
+  query = "",
+  status: ReviewTabStatus = "submitted",
+) {
+  await requireOrganizer();
+
+  const rows = await db
+    .select({ id: applications.id })
+    .from(applications)
+    .where(and(statusFilter(status), ...searchFilters(query)))
+    .orderBy(desc(applications.createdAt), applications.id);
+
+  const index = rows.findIndex((row) => row.id === applicationId);
+  if (index < 0) {
+    return { prevId: null, nextId: null, position: null, total: rows.length };
+  }
+
+  return {
+    prevId: index > 0 ? rows[index - 1]!.id : null,
+    nextId: index < rows.length - 1 ? rows[index + 1]!.id : null,
+    position: index + 1,
+    total: rows.length,
+  };
+}
+
 export async function flagApplication(clerkUserId: string) {
   const admin = await requireOrganizer();
 

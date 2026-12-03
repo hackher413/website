@@ -167,6 +167,7 @@ export default async function OrganizerAppsPage({ searchParams }: PageProps) {
           <ApplicationsReviewList
             apps={listItems}
             allowBulkDecisions={status === "submitted" || status === "flagged"}
+            queueQuery={{ status, q: query }}
           />
         )}
       </Section>

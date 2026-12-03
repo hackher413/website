@@ -26,9 +26,28 @@ type Props = {
   apps: ReviewListItem[];
   /** Bulk actions on Submitted and Flagged review queues. */
   allowBulkDecisions: boolean;
+  /** Preserve queue filters when opening a detail page. */
+  queueQuery?: { status: string; q: string };
 };
 
-export function ApplicationsReviewList({ apps, allowBulkDecisions }: Props) {
+function detailHref(
+  id: string,
+  queueQuery?: { status: string; q: string },
+) {
+  const params = new URLSearchParams();
+  if (queueQuery?.status && queueQuery.status !== "submitted") {
+    params.set("status", queueQuery.status);
+  }
+  if (queueQuery?.q) params.set("q", queueQuery.q);
+  const qs = params.toString();
+  return qs ? `/organizer/apps/${id}?${qs}` : `/organizer/apps/${id}`;
+}
+
+export function ApplicationsReviewList({
+  apps,
+  allowBulkDecisions,
+  queueQuery,
+}: Props) {
   const router = useRouter();
   const [pending, startTransition] = useTransition();
   const [selected, setSelected] = useState<Set<string>>(() => new Set());
@@ -162,7 +181,7 @@ export function ApplicationsReviewList({ apps, allowBulkDecisions }: Props) {
                   />
                 ) : null}
                 <Link
-                  href={`/organizer/apps/${app.id}`}
+                  href={detailHref(app.id, queueQuery)}
                   className={cn(
                     "flex min-w-0 flex-1 flex-col gap-2 transition-colors hover:opacity-90 sm:flex-row sm:items-center sm:justify-between sm:gap-4",
                     (app.reviewLabel === "Accepted" ||
@@ -187,9 +206,9 @@ export function ApplicationsReviewList({ apps, allowBulkDecisions }: Props) {
                     <p
                       className={cn(
                         "shrink-0 text-sm font-semibold tracking-wide",
-                        app.reviewLabel === "Accepted" && "text-foreground",
-                        app.reviewLabel === "Not accepted" && "text-foreground",
-                        app.reviewLabel === "Flagged" && "text-foreground",
+                        app.reviewLabel === "Accepted" && "text-emerald-800",
+                        app.reviewLabel === "Not accepted" && "text-destructive",
+                        app.reviewLabel === "Flagged" && "text-amber-800",
                       )}
                     >
                       {app.reviewLabel}
