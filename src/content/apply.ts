@@ -90,3 +90,45 @@ export const applyEligibility = [
   "Our mission centers women and non-binary students; allies are warmly welcome.",
   "Beginners and first-time hackers are especially encouraged.",
 ];
+
+export type StatusNextStep = {
+  label: string;
+  href: string;
+  external?: boolean;
+  /** Honey = primary action; outline = secondary. */
+  variant?: "honey" | "outline";
+};
+
+/** Extra actions on /apply/status when someone is not accepted. */
+export const statusNextSteps: Partial<
+  Record<"denied", { note: string; actions: StatusNextStep[] }>
+> = {
+  denied: {
+    note: "You can still be part of the weekend - mentor, volunteer, or stay close for next year.",
+    actions: [
+      {
+        label: "Email about volunteering",
+        href: "mailto:hackher413@gmail.com?subject=Volunteer%20at%20Hack(H)er413",
+        external: true,
+        variant: "honey",
+      },
+      {
+        label: "Ask about mentoring",
+        href: "mailto:hackher413@gmail.com?subject=Mentor%20at%20Hack(H)er413",
+        external: true,
+        variant: "outline",
+      },
+      {
+        label: "Join the 2027 list",
+        href: mailingListUrl,
+        external: true,
+        variant: "outline",
+      },
+      {
+        label: "Read the FAQ",
+        href: "/faq",
+        variant: "outline",
+      },
+    ],
+  },
+};

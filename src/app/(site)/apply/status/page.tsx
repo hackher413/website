@@ -6,6 +6,7 @@ import { HiveAdmitTicket } from "@/components/apply/hive-admit-ticket";
 import { PageHeader } from "@/components/content";
 import { Section } from "@/components/layout";
 import { Button } from "@/components/ui/button";
+import { statusNextSteps } from "@/content/apply";
 import type { ApplicationStatus } from "@/db/schema";
 import { requireUser } from "@/lib/auth";
 import { emailBrand } from "@/lib/emails/chrome";
@@ -36,11 +37,12 @@ const STATUS_COPY: Record<
   },
   denied: {
     title: "Application update",
-    lead: "Thanks for applying. We weren't able to offer you a spot this cycle - we hope you'll try again next year.",
+    lead: "Thanks for applying. We weren't able to offer you a spot this cycle - we hope you'll stay part of the community.",
   },
+  // Legacy rows only - organizers can no longer set waitlisted.
   waitlisted: {
-    title: "You're on the waitlist",
-    lead: "We've added you to the waitlist and will email you if a spot opens up.",
+    title: "Application update",
+    lead: "Thanks for applying. We weren't able to offer you a spot this cycle - we hope you'll stay part of the community.",
   },
 };
 
@@ -74,6 +76,11 @@ export default async function ApplyStatusPage() {
     application?.firstName?.trim() || user?.firstName?.trim() || "Hacker";
   const lastName =
     application?.lastName?.trim() || user?.lastName?.trim() || undefined;
+  // Waitlisted is legacy-only; show the same next steps as denied.
+  const nextSteps =
+    status === "denied" || status === "waitlisted"
+      ? statusNextSteps.denied
+      : undefined;
 
   return (
     <>
@@ -100,17 +107,48 @@ export default async function ApplyStatusPage() {
             <HiveAdmitTicket firstName={firstName} lastName={lastName} />
           ) : null}
 
-          <div className="flex flex-wrap gap-3">
-            {status === "draft" ? (
-              <Button asChild variant="honey" size="lg">
-                <Link href="/apply/form">Continue application</Link>
-              </Button>
-            ) : (
-              <Button asChild variant="outline" size="lg">
-                <Link href="/apply">Back to apply</Link>
-              </Button>
-            )}
-          </div>
+          {nextSteps ? (
+            <div className="flex flex-col gap-4 border-t border-border pt-6">
+              <p className="text-base text-foreground text-pretty">
+                {nextSteps.note}
+              </p>
+              <div className="flex flex-wrap gap-3">
+                {nextSteps.actions.map((action) => (
+                  <Button
+                    key={action.label}
+                    asChild
+                    size="lg"
+                    variant={action.variant ?? "outline"}
+                  >
+                    {action.external ? (
+                      <a
+                        href={action.href}
+                        {...(action.href.startsWith("http")
+                          ? { target: "_blank", rel: "noopener noreferrer" }
+                          : {})}
+                      >
+                        {action.label}
+                      </a>
+                    ) : (
+                      <Link href={action.href}>{action.label}</Link>
+                    )}
+                  </Button>
+                ))}
+              </div>
+            </div>
+          ) : (
+            <div className="flex flex-wrap gap-3">
+              {status === "draft" ? (
+                <Button asChild variant="honey" size="lg">
+                  <Link href="/apply/form">Continue application</Link>
+                </Button>
+              ) : (
+                <Button asChild variant="outline" size="lg">
+                  <Link href="/apply">Back to apply</Link>
+                </Button>
+              )}
+            </div>
+          )}
         </div>
       </Section>
     </>
