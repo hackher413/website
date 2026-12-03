@@ -46,3 +46,9 @@ export const submitApplicationLimiter = createRateLimiter({
   limit: 5,
   windowMs: 10 * 60 * 1000,
 });
+
+/** Draft autosave: generous - typing can fire often after debounce. */
+export const saveDraftLimiter = createRateLimiter({
+  limit: 60,
+  windowMs: 60 * 1000,
+});

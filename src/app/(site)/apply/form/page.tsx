@@ -14,7 +14,11 @@ import {
 import { mapApplicationToFormValues } from "@/lib/applications/map-db-to-form";
 import { defaultApplicationValues } from "@/lib/applications/application-schema";
 
-import { getApplication, submitApplication } from "../actions";
+import {
+  getApplication,
+  saveApplicationDraft,
+  submitApplication,
+} from "../actions";
 
 export const metadata: Metadata = {
   title: "Application form",
@@ -23,7 +27,7 @@ export const metadata: Metadata = {
 };
 
 const SESSION_WARNING =
-  "Finish this form in one sitting - answers and your resume upload are only saved when you submit. Refreshing or leaving early will lose your progress.";
+  "Your answers save automatically as you go. You can leave and come back anytime before you submit.";
 
 /**
  * Auth-gated apply form. Open/closed comes from `applyStatus` (same toggle as
@@ -61,6 +65,7 @@ export default async function ApplyFormPage() {
       <Section spacing="md" className="pt-4 sm:pt-8">
         <ApplyForm
           onSubmit={submitApplication}
+          onSaveDraft={saveApplicationDraft}
           defaultValues={applicationFormValues}
           disabled={!submissionsOpen}
           closedMessage={applyStatus.deadline}

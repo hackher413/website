@@ -23,18 +23,24 @@ import {
   defaultApplicationValues,
   type ApplicationFormValues,
 } from "@/lib/applications/application-schema";
+type DraftSaveState = "idle" | "saving" | "saved" | "error";
+
 type ApplyFormProps = {
   onSubmit?: (values: ApplicationFormValues) => void | Promise<void>;
+  /** Partial draft persist - no full validation. */
+  onSaveDraft?: (values: ApplicationFormValues) => void | Promise<unknown>;
   disabled?: boolean;
   /** Shown when submissions are closed (deadline / mailing-list copy). */
   closedMessage?: string;
   /** Privacy one-liner under the required-fields note. */
   privacyNote?: string;
-  /** Shown while the form is editable - answers are not saved until submit. */
+  /** Shown on the first part while the form is editable. */
   sessionWarning?: string;
   statusHref?: string;
   defaultValues?: ApplicationFormValues;
 };
+
+const DRAFT_SAVE_DEBOUNCE_MS = 1500;
 
 type FormStep = {
   id: string;
@@ -158,15 +164,31 @@ function stepIndexForField(fieldId: string): number {
   );
 }
 
+function draftSaveLabel(state: DraftSaveState) {
+  switch (state) {
+    case "saving":
+      return "Saving…";
+    case "saved":
+      return "Saved";
+    case "error":
+      return "Couldn't save";
+    default:
+      return null;
+  }
+}
+
 function ApplyStepProgress({
   stepIndex,
   step,
+  draftSaveState,
 }: {
   stepIndex: number;
   step: FormStep;
+  draftSaveState: DraftSaveState;
 }) {
   const total = FORM_STEPS.length;
   const percent = Math.round(((stepIndex + 1) / total) * 100);
+  const saveLabel = draftSaveLabel(draftSaveState);
 
   return (
     <div
@@ -177,9 +199,20 @@ function ApplyStepProgress({
     >
       <div className="flex items-baseline justify-between gap-3 text-sm">
         <p className="font-medium text-foreground">{step.title}</p>
-        <p className="shrink-0 tabular-nums text-muted-foreground">
-          Part {stepIndex + 1} of {total}
-        </p>
+        <div className="flex shrink-0 items-baseline gap-3 tabular-nums text-muted-foreground">
+          {saveLabel ? (
+            <span
+              className={
+                draftSaveState === "error" ? "text-destructive" : undefined
+              }
+            >
+              {saveLabel}
+            </span>
+          ) : null}
+          <span>
+            Part {stepIndex + 1} of {total}
+          </span>
+        </div>
       </div>
       <div
         className="mt-2 h-1.5 overflow-hidden rounded-full bg-muted"
@@ -239,6 +272,7 @@ function StepSections({
 
 export function ApplyForm({
   onSubmit,
+  onSaveDraft,
   disabled = false,
   closedMessage,
   privacyNote,
@@ -249,7 +283,13 @@ export function ApplyForm({
   const [stepIndex, setStepIndex] = React.useState(0);
   const [stepError, setStepError] = React.useState<string | null>(null);
   const [submitError, setSubmitError] = React.useState<string | null>(null);
+  const [draftSaveState, setDraftSaveState] =
+    React.useState<DraftSaveState>("idle");
   const formTopRef = React.useRef<HTMLDivElement>(null);
+  const lastSavedJsonRef = React.useRef(
+    JSON.stringify(defaultValues ?? defaultApplicationValues),
+  );
+  const saveInFlightRef = React.useRef(false);
 
   const form = useForm<ApplicationFormValues>({
     resolver: zodResolver(applicationSchema) as Resolver<ApplicationFormValues>,
@@ -258,13 +298,51 @@ export function ApplyForm({
     shouldFocusError: true,
   });
 
-  const { control, register, trigger, handleSubmit } = form;
+  const { control, register, trigger, handleSubmit, getValues } = form;
   const { errors, isSubmitting } = form.formState;
   const watchedValues = useWatch({ control }) as ApplicationFormValues;
 
   const step = FORM_STEPS[stepIndex] ?? FORM_STEPS[0];
   const isFirstStep = stepIndex === 0;
   const isLastStep = stepIndex === FORM_STEPS.length - 1;
+
+  const persistDraft = React.useCallback(
+    async (values: ApplicationFormValues) => {
+      if (disabled || !onSaveDraft) return false;
+
+      const json = JSON.stringify(values);
+      if (json === lastSavedJsonRef.current) {
+        setDraftSaveState((prev) => (prev === "error" ? prev : "saved"));
+        return true;
+      }
+      if (saveInFlightRef.current) return false;
+
+      saveInFlightRef.current = true;
+      setDraftSaveState("saving");
+      try {
+        await onSaveDraft(values);
+        lastSavedJsonRef.current = json;
+        setDraftSaveState("saved");
+        return true;
+      } catch {
+        setDraftSaveState("error");
+        return false;
+      } finally {
+        saveInFlightRef.current = false;
+      }
+    },
+    [disabled, onSaveDraft],
+  );
+
+  React.useEffect(() => {
+    if (disabled || !onSaveDraft) return;
+
+    const timer = window.setTimeout(() => {
+      void persistDraft(watchedValues);
+    }, DRAFT_SAVE_DEBOUNCE_MS);
+
+    return () => window.clearTimeout(timer);
+  }, [disabled, onSaveDraft, persistDraft, watchedValues]);
 
   const scrollToFormTop = React.useCallback(() => {
     formTopRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -295,8 +373,18 @@ export function ApplyForm({
       return;
     }
 
+    await persistDraft(getValues());
     goToStep(Math.min(stepIndex + 1, FORM_STEPS.length - 1));
-  }, [disabled, goToStep, step, stepIndex, trigger, watchedValues]);
+  }, [
+    disabled,
+    getValues,
+    goToStep,
+    persistDraft,
+    step,
+    stepIndex,
+    trigger,
+    watchedValues,
+  ]);
 
   const goBack = React.useCallback(() => {
     goToStep(Math.max(stepIndex - 1, 0));
@@ -333,7 +421,13 @@ export function ApplyForm({
     >
       <div ref={formTopRef} className="scroll-mt-28" />
 
-      {!disabled ? <ApplyStepProgress stepIndex={stepIndex} step={step} /> : null}
+      {!disabled ? (
+        <ApplyStepProgress
+          stepIndex={stepIndex}
+          step={step}
+          draftSaveState={onSaveDraft ? draftSaveState : "idle"}
+        />
+      ) : null}
 
       {disabled && closedMessage ? (
         <p
@@ -467,7 +561,11 @@ export function ApplyForm({
                   variant="ghost"
                   size="xl"
                   className="w-full sm:w-auto"
-                  onClick={() => goToStep(stepIndex + 1)}
+                  onClick={() => {
+                    void persistDraft(getValues()).finally(() => {
+                      goToStep(stepIndex + 1);
+                    });
+                  }}
                 >
                   Skip for now
                 </Button>

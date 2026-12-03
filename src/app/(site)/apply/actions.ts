@@ -11,7 +11,10 @@ import { applicationSchema } from "@/lib/applications/application-schema";
 import { applicationsSubmissionsOpen } from "@/lib/applications/dry-run";
 import { splitApplicationFormValues } from "@/lib/applications/map-form-to-db";
 import { requireOrganizer, requireUser } from "@/lib/auth";
-import { submitApplicationLimiter } from "@/lib/rate-limit";
+import {
+  saveDraftLimiter,
+  submitApplicationLimiter,
+} from "@/lib/rate-limit";
 
 const UUID_RE =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -85,6 +88,69 @@ export async function getApplicationById(applicationId: string) {
   }
 
   return currentApp;
+}
+
+/**
+ * Autosave the signed-in user's draft without full validation.
+ * Own-row updates only while status is still `draft`.
+ */
+export async function saveApplicationDraft(values: Record<string, unknown>) {
+  const { userId } = await requireUser();
+
+  const rate = saveDraftLimiter.check(`draft:${userId}`);
+  if (!rate.ok) {
+    throw new Error("Saving too fast. Wait a moment and try again.");
+  }
+
+  const [existingApplication] = await db
+    .select()
+    .from(applications)
+    .where(eq(applications.clerkUserId, userId))
+    .limit(1);
+
+  if (!existingApplication) {
+    throw new Error("No application found to save.");
+  }
+
+  if (existingApplication.status !== "draft") {
+    throw new Error("This application has already been submitted.");
+  }
+
+  const { core, customFields } = splitApplicationFormValues(values);
+  const savedAt = new Date();
+
+  const [updated] = await db
+    .update(applications)
+    .set({
+      firstName:
+        typeof core.firstName === "string"
+          ? core.firstName
+          : existingApplication.firstName,
+      lastName:
+        typeof core.lastName === "string"
+          ? core.lastName
+          : existingApplication.lastName,
+      resumeUrl:
+        core.resumeUrl !== undefined
+          ? core.resumeUrl
+          : existingApplication.resumeUrl,
+      customFields,
+      updatedAt: savedAt,
+    })
+    .where(
+      and(
+        eq(applications.clerkUserId, userId),
+        eq(applications.id, existingApplication.id),
+        eq(applications.status, "draft"),
+      ),
+    )
+    .returning({ id: applications.id, updatedAt: applications.updatedAt });
+
+  if (!updated) {
+    throw new Error("Unable to save draft. Please try again.");
+  }
+
+  return { ok: true as const, savedAt: updated.updatedAt?.toISOString() ?? savedAt.toISOString() };
 }
 
 /**
