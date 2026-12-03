@@ -93,7 +93,7 @@ export default async function OrganizerAppsPage({ searchParams }: PageProps) {
     <>
       <PageHeader
         title="Applications"
-        lead="Review submitted applications by school. Non-university applicants are auto-flagged for a quick deny pass."
+        lead="Review submitted applications by school. Flag anything that needs a closer look."
       />
 
       <Section spacing="md" className="pt-4 sm:pt-8">

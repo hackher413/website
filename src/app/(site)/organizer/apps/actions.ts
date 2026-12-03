@@ -10,10 +10,6 @@ import {
 } from "@/db/schema";
 import { trySendApplicationDecisionEmail } from "@/lib/applications/applicant-emails";
 import {
-  isNotUniversityStudent,
-  SYSTEM_FLAGGED_BY,
-} from "@/lib/applications/display";
-import {
   isDecisionStatus,
   type ReviewTabStatus,
 } from "@/lib/applications/review-status";
@@ -51,41 +47,9 @@ function statusFilter(status: ReviewTabStatus): SQL {
 
 export type AppsListCounts = Record<ReviewTabStatus, number>;
 
-/** Flag known non-university rows that are not flagged yet (idempotent). */
-async function syncNonUniversityFlags(
-  apps: (typeof applications.$inferSelect)[],
-) {
-  const toFlag = apps.filter(
-    (app) => !app.flagged && isNotUniversityStudent(app.customFields),
-  );
-  if (toFlag.length === 0) return apps;
-
-  const now = new Date();
-  await db
-    .update(applications)
-    .set({
-      flagged: true,
-      flaggedBy: SYSTEM_FLAGGED_BY,
-      flaggedAt: now,
-    })
-    .where(
-      inArray(
-        applications.id,
-        toFlag.map((app) => app.id),
-      ),
-    );
-
-  const flaggedIds = new Set(toFlag.map((app) => app.id));
-  return apps.map((app) =>
-    flaggedIds.has(app.id)
-      ? { ...app, flagged: true, flaggedBy: SYSTEM_FLAGGED_BY, flaggedAt: now }
-      : app,
-  );
-}
-
 /**
  * Organizer list read. Status update / Accept-Deny actions must also call
- * `requireOrganizer()` and enforce transition rules (task 31/37) — do not
+ * `requireOrganizer()` and enforce transition rules (task 31/37) - do not
  * add applicant-callable writes here.
  */
 export async function fetchAppsList(
@@ -97,7 +61,7 @@ export async function fetchAppsList(
 
   const searchWhere = filters.length ? and(...filters) : undefined;
 
-  const [rawApps, countRows, flaggedCountRows] = await Promise.all([
+  const [apps, countRows, flaggedCountRows] = await Promise.all([
     db
       .select()
       .from(applications)
@@ -123,7 +87,6 @@ export async function fetchAppsList(
       ),
   ]);
 
-  const apps = await syncNonUniversityFlags(rawApps);
 
   const counts: AppsListCounts = {
     submitted: 0,

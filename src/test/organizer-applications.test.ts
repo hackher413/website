@@ -80,11 +80,7 @@ beforeEach(() => {
   session.currentUser.mockResolvedValue({ publicMetadata: { role: "organizer" } });
   rows = [applicationFixture()];
   session.query.mockImplementation(async (sql: string) => {
-    // Auto-flag sync for non-university applicants.
-    if (/\bupdate\b/i.test(sql)) {
-      return { rows: [] };
-    }
-    // Count/groupBy query for tab badges — return [status, total] rows.
+    // Count/groupBy query for tab badges - return [status, total] rows.
     if (/\bcount\b/i.test(sql)) {
       const totals = new Map<string, number>();
       for (const row of rows) {

@@ -62,8 +62,9 @@ export default function ApplyPage() {
           <div>
             <h2 className="text-display text-balance">Who should apply</h2>
             <p className="mt-4 text-lead text-muted-foreground text-pretty">
-              If any of this sounds like you, we want to hear from you next
-              cycle.
+              {isOpen
+                ? "If any of this sounds like you, we want to hear from you."
+                : "If any of this sounds like you, join the list - we want to hear from you when applications open."}
             </p>
           </div>
           <ul className="flex flex-col gap-4">
@@ -82,7 +83,7 @@ export default function ApplyPage() {
           <p className="text-lg text-cream/75 text-pretty">
             {isOpen
               ? "Ten minutes on the form. Then show up and build."
-              : "Applications for 2026 have closed - join the list and we'll reach out when 2027 opens."}
+              : "Join the list and we'll email you the moment Hack(H)er413 2027 applications open."}
           </p>
           <ApplyCta isOpen={isOpen} label={ctaLabel} />
           <p className="text-sm text-cream/55">

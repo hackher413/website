@@ -1,25 +1,41 @@
 /**
- * Apply-page content. The application itself lives in an external form; this
- * page sets expectations. `applyUrl` is the one link to update each cycle.
+ * Apply-page content + open/closed toggle shared by marketing CTAs and the form.
+ *
+ * Launch flip: set `APPLICATIONS_OPEN` to `true` (and enable production auth in
+ * `src/lib/features.ts`). Optionally set `event.isConcluded` to `false` in
+ * `src/content/event.ts` so the hero uses the live dates line.
  */
 
-export const applyIntro = {
-  title: "Applications for 2026 are closed.",
-  lead: "Join the mailing list to hear when 2027 opens - no experience required, just curiosity.",
-};
+/** Single switch for CTAs, form, and server submit. Keep false until launch day. */
+const APPLICATIONS_OPEN = false;
+
+const closedDeadline =
+  "Applications for Hack(H)er413 2027 open soon. Join our mailing list to be the first to know.";
+
+const openDeadline =
+  "Applications are open. We review on a rolling basis and email decisions as we go.";
+
+export const applyIntro = APPLICATIONS_OPEN
+  ? {
+      title: "Apply to Hack(H)er413 2027.",
+      lead: "About ten minutes. No experience required - just curiosity.",
+    }
+  : {
+      title: "Applications open soon.",
+      lead: "Join the mailing list for Hack(H)er413 2027 - no experience required, just curiosity.",
+    };
 
 /** Application link; the in-repo flow lives at `/apply`. */
 export const applyUrl = "/apply";
 
 /**
- * Single toggle for marketing CTAs + apply form + server submit.
- * Flip `isOpen` when the cycle opens/closes; keep `deadline` copy in sync.
+ * Marketing CTAs + apply form + server submit.
+ * Flip `APPLICATIONS_OPEN` above; `deadline` / `applyIntro` stay in sync.
  */
 export const applyStatus = {
-  isOpen: false,
+  isOpen: APPLICATIONS_OPEN,
   /** Shown near CTAs and on the form when closed. */
-  deadline:
-    "Applications for 2026 are now closed. Join our mailing list to be the first to know when 2027 opens.",
+  deadline: APPLICATIONS_OPEN ? openDeadline : closedDeadline,
 };
 
 /** Short privacy note under the apply form submit row. */
@@ -69,7 +85,7 @@ export const applySteps: ApplyStep[] = [
 ];
 
 export const applyEligibility = [
-  "Open to all students - every gender, major, and experience level.",
+  "Open to college and university students of every gender, major, and experience level.",
   "Currently enrolled, or graduated within the last 12 months.",
   "Our mission centers women and non-binary students; allies are warmly welcome.",
   "Beginners and first-time hackers are especially encouraged.",
