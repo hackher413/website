@@ -21,7 +21,7 @@ export const homeFeatures: HomeFeature[] = [
   {
     title: "Workshops you can ship from",
     description:
-      "Web, AI, hardware, and design sessions that turn into real projects before Sunday's demos.",
+      "Web, AI, hardware, and design sessions that turn into real projects before Sunday demos.",
   },
   {
     title: "People who stick around",
@@ -39,7 +39,9 @@ export const homeMission = {
 };
 
 export const homeCta = {
-  title: "February 27-28, 2027. Open to all.",
+  /** Date line - kept separate from the open-to-all line in the CTA band. */
+  title: "February 27-28, 2027.",
+  titleLine2: "Open to all.",
   description:
-    "Mark your calendar for Hack(H)er413 at UMass Amherst. Join the list and we'll email you the moment applications open.",
+    "Applications open soon. Join the list and we'll email you the moment they do.",
 };

@@ -11,7 +11,7 @@ export function Features() {
       <div className="grid gap-12 lg:grid-cols-[minmax(0,14rem)_1fr] lg:gap-16">
         <div>
           <p className="text-sm font-medium text-sky-foreground/70">
-            Why this weekend
+            Why Hack(H)er413
           </p>
           <h2 className="mt-3 text-2xl font-semibold tracking-tight text-balance sm:text-3xl">
             Mentors, workshops, and a room that expects beginners.

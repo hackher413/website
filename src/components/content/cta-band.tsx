@@ -35,10 +35,10 @@ export function CtaBand({ title, description, primary }: CtaBandProps) {
 
   return (
     <Section tone="honeycomb" spacing="lg">
-      <div className="flex max-w-xl flex-col items-start gap-6">
-        <h2 className="text-display text-balance">{title}</h2>
+      <div className="flex max-w-3xl flex-col items-start gap-6">
+        <h2 className="text-display text-pretty">{title}</h2>
         {description ? (
-          <p className="text-lead text-cream/75 text-pretty">{description}</p>
+          <p className="text-lead text-cream/75 text-balance">{description}</p>
         ) : null}
         <div>{button}</div>
       </div>

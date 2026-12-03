@@ -15,12 +15,13 @@ export const event = {
   },
   cost: "Free to attend",
   /**
-   * Between-cycle / pre-open hero copy. Keep `true` until launch day, then set
-   * `false` so the hero uses the live dates line (CTAs still come from applyStatus).
+   * Pre-open / between-cycle hero copy. Keep `true` until applications launch,
+   * then set `false` so the hero uses the live dates line (CTAs still come
+   * from applyStatus).
    */
   isConcluded: true,
   concludedMessage:
-    "February 27-28, 2027 at UMass Amherst - open to all. Applications opening soon.",
+    "February 27-28, 2027 at UMass Amherst - open to all. Applications open soon.",
 } as const;
 
 export type EventStat = { value: string; label: string };

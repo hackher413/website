@@ -13,7 +13,7 @@
 const APPLICATIONS_OPEN = false;
 
 const closedDeadline =
-  "Applications for Hack(H)er413 2027 open soon. Join our mailing list to be the first to know.";
+  "Applications for Hack(H)er413 2027 open soon. Join the list and we'll email you when they do.";
 
 const openDeadline =
   "Applications are open. We review on a rolling basis and email decisions as we go.";
