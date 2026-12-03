@@ -49,8 +49,8 @@ export const tierMeta: Record<
   { label: string; blurb: string; columns: string }
 > = {
   current: {
-    label: "2026 sponsors",
-    blurb: "The partners who made our most recent event possible.",
+    label: "Recent sponsors",
+    blurb: "Partners from our most recent event - thank you for making Hack(H)er413 possible.",
     // Featured tier uses centered flex on the page; columns unused.
     columns: "",
   },

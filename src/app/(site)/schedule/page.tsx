@@ -1,9 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 
 import { Section } from "@/components/layout";
 import { PageHeader, Timeline, HexMark } from "@/components/content";
-import { schedule, scheduleNote, prizeCategories } from "@/content/schedule";
+import {
+  schedule,
+  scheduleNote,
+  schedulePublic,
+  prizeCategories,
+} from "@/content/schedule";
 import { event } from "@/content/event";
 import { primaryCta } from "@/content/apply";
 import { Button } from "@/components/ui/button";
@@ -12,6 +18,9 @@ export const metadata: Metadata = {
   title: "Schedule",
   description:
     "The full weekend, hour by hour - ceremonies, workshops, meals, judging, and prizes.",
+  robots: schedulePublic
+    ? undefined
+    : { index: false, follow: false },
 };
 
 const facts = [
@@ -21,6 +30,10 @@ const facts = [
 ];
 
 export default function SchedulePage() {
+  if (!schedulePublic) {
+    notFound();
+  }
+
   return (
     <>
       <PageHeader

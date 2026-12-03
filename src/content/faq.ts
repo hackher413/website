@@ -56,7 +56,7 @@ export const faq: FaqCategory[] = [
       {
         question: "Are travel reimbursements offered?",
         answer:
-          "There are no travel reimbursements offered this year.",
+          "For Hack(H)er413 2027, there are no travel reimbursements.",
       },
       {
         question: "What should I bring?",

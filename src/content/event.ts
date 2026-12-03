@@ -15,8 +15,8 @@ export const event = {
   },
   cost: "Free to attend",
   /**
-   * The current event has concluded. When true, pages surface a wrap-up state
-   * instead of an open call to action.
+   * Between-cycle / pre-open hero copy. Keep `true` until launch day, then set
+   * `false` so the hero uses the live dates line (CTAs still come from applyStatus).
    */
   isConcluded: true,
   concludedMessage:

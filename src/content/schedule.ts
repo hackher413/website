@@ -2,7 +2,13 @@
  * Schedule content. Grouped by day; each day holds an ordered list of events.
  * `kind` drives the accent color of the timeline marker. Times are plain
  * strings (display-only) to keep the model simple and CMS-friendly.
+ *
+ * `/schedule` returns 404 while `schedulePublic` is false. Flip to true after
+ * 2027 times are final (and re-add Schedule to `mainNav` in site.ts if desired).
  */
+
+/** Public access to `/schedule`. Keep false until the weekend times are accurate. */
+export const schedulePublic = false;
 
 export type EventKind = "ceremony" | "workshop" | "meal" | "activity" | "milestone";
 
@@ -26,7 +32,7 @@ export const scheduleNote =
 export const schedule: ScheduleDay[] = [
   {
     label: "Day 1",
-    date: "Saturday, Feb 21",
+    date: "Saturday, Feb 27",
     events: [
       {
         time: "9:00 AM",
@@ -84,7 +90,7 @@ export const schedule: ScheduleDay[] = [
   },
   {
     label: "Day 2",
-    date: "Sunday, Feb 22",
+    date: "Sunday, Feb 28",
     events: [
       {
         time: "8:00 AM",
