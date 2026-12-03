@@ -7,6 +7,10 @@ import { Section } from "@/components/layout";
 import { applyPrivacyNote, applyStatus } from "@/content/apply";
 import { requireUser } from "@/lib/auth";
 
+import {
+  applicationsSubmissionsOpen,
+  isApplicationsDryRunSession,
+} from "@/lib/applications/dry-run";
 import { mapApplicationToFormValues } from "@/lib/applications/map-db-to-form";
 import { defaultApplicationValues } from "@/lib/applications/application-schema";
 
@@ -23,8 +27,8 @@ const SESSION_WARNING =
 
 /**
  * Auth-gated apply form. Open/closed comes from `applyStatus` (same toggle as
- * marketing CTAs); submit is also rejected server-side when closed.
- * Already-submitted apps are sent to the status page.
+ * marketing CTAs), with an optional team dry-run cookie bypass. Submit is also
+ * rejected server-side when closed. Already-submitted apps go to status.
  */
 export default async function ApplyFormPage() {
   await requireUser();
@@ -38,7 +42,8 @@ export default async function ApplyFormPage() {
     ? mapApplicationToFormValues(application)
     : { ...defaultApplicationValues };
 
-  const submissionsOpen = applyStatus.isOpen;
+  const submissionsOpen = await applicationsSubmissionsOpen();
+  const dryRunSession = await isApplicationsDryRunSession();
 
   return (
     <>
@@ -46,7 +51,9 @@ export default async function ApplyFormPage() {
         title="Your application"
         lead={
           submissionsOpen
-            ? "About ten minutes. Answer what you can - everything is validated before it counts."
+            ? dryRunSession && !applyStatus.isOpen
+              ? "Team dry-run: this submission is real. About ten minutes."
+              : "About ten minutes. Answer what you can - everything is validated before it counts."
             : applyStatus.deadline
         }
       />

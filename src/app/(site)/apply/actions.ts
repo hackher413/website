@@ -4,11 +4,11 @@ import { currentUser } from "@clerk/nextjs/server";
 import { and, eq } from "drizzle-orm";
 import { notFound, redirect } from "next/navigation";
 
-import { applyStatus } from "@/content/apply";
 import { db } from "@/db";
 import { applications } from "@/db/schema";
 import { trySendApplicationConfirmationEmail } from "@/lib/applications/applicant-emails";
 import { applicationSchema } from "@/lib/applications/application-schema";
+import { applicationsSubmissionsOpen } from "@/lib/applications/dry-run";
 import { splitApplicationFormValues } from "@/lib/applications/map-form-to-db";
 import { requireOrganizer, requireUser } from "@/lib/auth";
 import { submitApplicationLimiter } from "@/lib/rate-limit";
@@ -102,7 +102,7 @@ export async function submitApplication(values: Record<string, unknown>) {
     );
   }
 
-  if (!applyStatus.isOpen) {
+  if (!(await applicationsSubmissionsOpen())) {
     throw new Error("Applications are currently closed.");
   }
 

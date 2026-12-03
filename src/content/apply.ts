@@ -4,6 +4,9 @@
  * Launch flip: set `APPLICATIONS_OPEN` to `true` (and enable production auth in
  * `src/lib/features.ts`). Optionally set `event.isConcluded` to `false` in
  * `src/content/event.ts` so the hero uses the live dates line.
+ *
+ * Team dry-run (no public launch): see `applicationsDryRunEnabled` in
+ * `src/lib/features.ts` and share `/apply/organizer-test` privately.
  */
 
 /** Single switch for CTAs, form, and server submit. Keep false until launch day. */
