@@ -31,7 +31,7 @@ export type NavItem = {
 /** Primary navigation. Order defines display order in the Navbar. */
 export const mainNav: NavItem[] = [
   { title: "About", href: "/about" },
-  // Schedule kept at /schedule but hidden until 2027 times are set.
+  // Schedule: page kept at /schedule but 404s until `schedulePublic` is true.
   { title: "Sponsors", href: "/sponsors" },
   { title: "Winners", href: "/projects" },
   { title: "Team", href: "/team" },
@@ -48,6 +48,7 @@ export const footerNav: { title: string; items: NavItem[] }[] = [
     items: [
       { title: "About", href: "/about" },
       { title: "FAQ", href: "/faq" },
+      { title: "Terms", href: "/terms" },
     ],
   },
   {

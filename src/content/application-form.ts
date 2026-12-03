@@ -63,7 +63,6 @@ const genderOptions: ApplicationFieldOption[] = [
 ];
 
 const levelOfStudyOptions: ApplicationFieldOption[] = [
-  { value: "high_school", label: "High school" },
   { value: "undergrad", label: "Undergraduate" },
   { value: "grad", label: "Graduate" },
   { value: "recent_grad", label: "Recent graduate (within 12 months)" },
@@ -475,8 +474,8 @@ export const applicationFormSections: ApplicationFormSection[] = [
           "Includes photo/video consent and liability waiver for the event.",
         links: [
           {
-            label: "Code of conduct (FAQ)",
-            href: "/faq",
+            label: "Terms & Conditions",
+            href: "/terms",
           },
         ],
       },
