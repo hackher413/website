@@ -40,7 +40,10 @@ Set the same keys in the Vercel project → **Settings → Environment Variables
 | `NEXT_PUBLIC_CLERK_AFTER_SIGN_UP_URL` | `/apply` | `/apply` | `/apply` | |
 | `RESEND_API_KEY` | yes | yes | yes | Same account OK for MVP |
 | `RESEND_FROM_EMAIL` | verified from-address | same | same | Domain must be verified in Resend |
-| `BLOB_READ_WRITE_TOKEN` | yes (for local uploads) | yes | yes | From Vercel Blob store; required for client resume uploads |
+| `BLOB_STORE_ID` | yes | yes | yes | Blob store id (OIDC). From store connection / `vercel env pull` |
+| `VERCEL_OIDC_TOKEN` | yes (via `vercel env pull`) | auto on Vercel | auto on Vercel | Short-lived; pairs with `BLOB_STORE_ID` |
+| `BLOB_WEBHOOK_PUBLIC_KEY` | yes | yes | yes | Verifies presigned upload callbacks |
+| `BLOB_READ_WRITE_TOKEN` | optional | optional | optional | Fallback when OIDC is unavailable (local/non-Vercel) |
 
 ### Clerk notes
 
@@ -78,9 +81,10 @@ Confirm each inbox receives the message and that Resend Dashboard → Domains sh
 ### Vercel Blob notes (resume uploads)
 
 1. Vercel project → **Storage** → create a **Blob** store (Private is fine - resumes are sensitive).
-2. Connect it to **Development**, **Preview**, and **Production**. If local `vercel env pull` only gets `VERCEL_OIDC_TOKEN` and not `BLOB_READ_WRITE_TOKEN`, Development is missing from the store’s project connection.
+2. Connect it to **Development**, **Preview**, and **Production** so `BLOB_STORE_ID`, `VERCEL_OIDC_TOKEN`, and `BLOB_WEBHOOK_PUBLIC_KEY` are present in each environment.
 3. Pull secrets: `vercel env pull .env.local` - then **re-add** Neon / Clerk / Resend from the vault if pull overwrote them.
-4. Uploads go through `/api/resume/upload` (`access: "private"`). View via `/api/resume/file` (auth’d). URL is saved in `applications.resume_url`.
+4. Uploads go through `/api/resume/upload` via **presigned** client uploads (`uploadPresigned` + `handleUploadPresigned`), which work with OIDC. View via `/api/resume/file` (auth’d). URL is saved in `applications.resume_url`.
+5. `BLOB_READ_WRITE_TOKEN` is optional. The old `handleUpload` client-token flow required it and fails with “Failed to retrieve the client token” when Production only has OIDC.
 
 ## Preview verification checklist (task 11)
 

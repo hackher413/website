@@ -1,21 +1,27 @@
-import { handleUpload, type HandleUploadBody } from "@vercel/blob/client";
+import { issueSignedToken } from "@vercel/blob";
+import {
+  handleUploadPresigned,
+  type HandleUploadPresignedBody,
+} from "@vercel/blob/client";
 import { auth } from "@clerk/nextjs/server";
 import { NextResponse } from "next/server";
 
 const MAX_RESUME_BYTES = 5 * 1024 * 1024; // 5 MB
 
 /**
- * Client-upload token route for applicant resumes (Vercel Blob).
- * Auth runs before a token is issued so anonymous uploads are rejected.
+ * Presigned client-upload route for applicant resumes (Vercel Blob).
+ * Uses OIDC or BLOB_READ_WRITE_TOKEN via issueSignedToken — handleUpload's
+ * client-token flow requires a long-lived read-write token and fails when
+ * the store is OIDC-only (common on Production).
  */
 export async function POST(request: Request): Promise<NextResponse> {
-  const body = (await request.json()) as HandleUploadBody;
+  const body = (await request.json()) as HandleUploadPresignedBody;
 
   try {
-    const jsonResponse = await handleUpload({
+    const jsonResponse = await handleUploadPresigned({
       body,
       request,
-      onBeforeGenerateToken: async (pathname) => {
+      getSignedToken: async (pathname) => {
         const { userId } = await auth();
         if (!userId) {
           throw new Error("You must be signed in to upload a resume.");
@@ -31,12 +37,22 @@ export async function POST(request: Request): Promise<NextResponse> {
           throw new Error("Invalid resume upload path.");
         }
 
-        return {
+        const token = await issueSignedToken({
+          pathname,
+          operations: ["put"],
           allowedContentTypes: ["application/pdf"],
           maximumSizeInBytes: MAX_RESUME_BYTES,
-          addRandomSuffix: false,
-          allowOverwrite: true,
-          tokenPayload: JSON.stringify({ userId }),
+        });
+
+        return {
+          token,
+          urlOptions: {
+            allowedContentTypes: ["application/pdf"],
+            maximumSizeInBytes: MAX_RESUME_BYTES,
+            addRandomSuffix: false,
+            allowOverwrite: true,
+            tokenPayload: JSON.stringify({ userId }),
+          },
         };
       },
       onUploadCompleted: async () => {

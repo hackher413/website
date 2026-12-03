@@ -1,7 +1,7 @@
 "use client";
 
 import { useAuth } from "@clerk/nextjs";
-import { upload } from "@vercel/blob/client";
+import { uploadPresigned } from "@vercel/blob/client";
 import * as React from "react";
 import {
   Controller,
@@ -82,14 +82,23 @@ export function ResumeUploadField({
 
           setUploading(true);
           try {
-            const blob = await upload(`resumes/${userId}/resume.pdf`, file, {
-              access: "private",
-              handleUploadUrl: "/api/resume/upload",
-            });
+            const blob = await uploadPresigned(
+              `resumes/${userId}/resume.pdf`,
+              file,
+              {
+                access: "private",
+                handleUploadUrl: "/api/resume/upload",
+              },
+            );
             input.onChange(blob.url);
           } catch (err) {
-            const message =
+            const raw =
               err instanceof Error ? err.message : "Upload failed. Try again.";
+            // SDK hides the route body; map the opaque failure to something actionable.
+            const message =
+              /failed to retrieve the (client token|presigned url)/i.test(raw)
+                ? "Resume upload failed. Refresh and try again, or contact the organizers if it keeps happening."
+                : raw;
             setUploadError(message);
           } finally {
             setUploading(false);
