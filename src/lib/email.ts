@@ -1,8 +1,8 @@
 import { Resend } from "resend";
 
-import { getFromDisplayName, getReplyToAddress } from "@/lib/emails/chrome";
+import { getReplyToAddress } from "@/lib/emails/chrome";
 
-export type SendEmailInput = {
+type SendEmailInput = {
   to: string | string[];
   subject: string;
   html: string;
@@ -11,7 +11,7 @@ export type SendEmailInput = {
   replyTo?: string | string[];
 };
 
-export type SendEmailResult = {
+type SendEmailResult = {
   id: string;
 };
 
@@ -68,5 +68,3 @@ export async function sendEmail(
 
   return { id: data.id };
 }
-
-export { getFromDisplayName, getReplyToAddress };

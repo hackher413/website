@@ -54,7 +54,7 @@ export function MobileNav({ overHero }: { overHero: boolean }) {
           variant="ghost"
           size="icon"
           className={cn(
-            "md:hidden",
+            "size-11 md:hidden",
             overHero && "text-cream hover:bg-white/10 hover:text-cream",
           )}
           aria-label="Open menu"

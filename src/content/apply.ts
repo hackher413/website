@@ -28,9 +28,6 @@ export const applyIntro = APPLICATIONS_OPEN
       lead: "Join the mailing list for Hack(H)er413 2027 - no experience required, just curiosity.",
     };
 
-/** Application link; the in-repo flow lives at `/apply`. */
-export const applyUrl = "/apply";
-
 /**
  * Marketing CTAs + apply form + server submit.
  * Flip `APPLICATIONS_OPEN` above; `deadline` / `applyIntro` stay in sync.

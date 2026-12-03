@@ -96,10 +96,10 @@ export function OrganizerCard({
           href={organizer.linkedin}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-2 text-muted-foreground transition-colors hover:text-foreground"
+          className="mt-1 inline-flex size-11 items-center justify-center text-muted-foreground transition-colors hover:text-foreground"
           aria-label={`${organizer.name} on LinkedIn`}
         >
-          <LinkedInIcon className="size-4" />
+          <LinkedInIcon className="size-5" />
         </a>
       ) : null}
     </div>

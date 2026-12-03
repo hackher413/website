@@ -1,8 +1,5 @@
-export { StatCard, StatGrid } from "@/components/content/stat-card";
-export type { Stat } from "@/components/content/stat-card";
-export { SectionHeading } from "@/components/content/section-heading";
+export { StatGrid } from "@/components/content/stat-card";
 export { CtaBand } from "@/components/content/cta-band";
-export type { CtaLink } from "@/components/content/cta-band";
 export { HexMark } from "@/components/content/hex-mark";
 export { Timeline } from "@/components/content/timeline";
 export { SponsorCard } from "@/components/content/sponsor-card";

@@ -72,4 +72,3 @@ export const applications = pgTable(
 );
 
 export type Application = typeof applications.$inferSelect;
-export type NewApplication = typeof applications.$inferInsert;

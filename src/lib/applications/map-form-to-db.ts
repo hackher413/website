@@ -15,15 +15,6 @@ import {
  * Everything else → `applications.custom_fields` JSON (keys = field ids).
  */
 
-/** Form fields that write to dedicated columns. */
-export const CORE_FORM_FIELD_IDS = [
-  "firstName",
-  "lastName",
-  "resumeUrl",
-] as const;
-
-export type CoreFormFieldId = (typeof CORE_FORM_FIELD_IDS)[number];
-
 /** Shape stored in `applications.custom_fields`. */
 export type ApplicationCustomFields = {
   phone?: string;
@@ -99,25 +90,4 @@ export function splitApplicationFormValues(
   }
 
   return { core, customFields };
-}
-
-/** Guard: every form field declares storage, and core ids match columns. */
-export function assertApplicationFormDbMapping(): void {
-  const coreIds = new Set<string>(CORE_FORM_FIELD_IDS);
-
-  for (const field of applicationFormFields) {
-    if (field.storage !== "core" && field.storage !== "customFields") {
-      throw new Error(`Field ${field.id} has invalid storage`);
-    }
-    if (field.storage === "core" && !coreIds.has(field.id)) {
-      throw new Error(
-        `Core form field "${field.id}" is not in CORE_FORM_FIELD_IDS / applications columns`,
-      );
-    }
-    if (field.storage === "customFields" && coreIds.has(field.id)) {
-      throw new Error(
-        `Field "${field.id}" is listed as core but storage is customFields`,
-      );
-    }
-  }
 }

@@ -27,16 +27,6 @@ export const brand = {
   gold: "#d9a441",
 } as const;
 
-export type BrandColor = keyof typeof brand;
-
-/** Ordered accents for decorative sequences (honey → sky). */
-export const accentPalette = [
-  brand.honey,
-  brand.sky,
-  brand.honeySoft,
-  brand.skySoft,
-] as const;
-
 /** Shared hexagon clip-path for avatars, ticks, and marks. */
 export const HEX_CLIP =
   "polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)";

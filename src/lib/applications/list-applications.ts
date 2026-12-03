@@ -40,7 +40,7 @@ function statusFilter(status: ReviewTabStatus): SQL {
  * Name/email (+ optional review-tab status) search over applications, newest
  * first. Shared by CSV export. Does not authorize; callers must check the role.
  */
-export async function listApplications(
+async function listApplications(
   query = "",
   status: ReviewTabStatus = DEFAULT_REVIEW_TAB,
 ) {

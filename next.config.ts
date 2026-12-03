@@ -6,6 +6,8 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: __dirname,
   },
+  // Stop next dev from creating/updating AGENTS.md managed blocks.
+  agentRules: false,
   images: {
     // Sanity CDN will be added here when the CMS is wired up (Step 8).
     remotePatterns: [{ protocol: "https", hostname: "cdn.sanity.io" }],
@@ -16,7 +18,7 @@ const nextConfig: NextConfig = {
     optimizePackageImports: ["lucide-react", "radix-ui"],
     // Enables `forbidden()` / `unauthorized()` for auth helpers (403 UI).
     authInterrupts: true,
-    agentUpgrade: "security",
+    agentUpgrade: false,
   },
 };
 
