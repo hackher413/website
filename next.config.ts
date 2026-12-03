@@ -16,6 +16,7 @@ const nextConfig: NextConfig = {
     optimizePackageImports: ["lucide-react", "radix-ui"],
     // Enables `forbidden()` / `unauthorized()` for auth helpers (403 UI).
     authInterrupts: true,
+    agentUpgrade: "security",
   },
 };
 
