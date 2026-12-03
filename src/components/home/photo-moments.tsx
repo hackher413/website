@@ -19,8 +19,9 @@ const AUTO_SCROLL_SPEED = 0.45;
 const RESUME_MS = 4200;
 
 const tileWidth: Record<EventPhoto["orientation"], string> = {
-  landscape: "w-[min(78vw,22rem)] sm:w-[26rem]",
-  portrait: "w-[min(58vw,15rem)] sm:w-[17rem]",
+  // Leave a clear peek of the next tile on small screens.
+  landscape: "w-[min(72vw,22rem)] sm:w-[26rem]",
+  portrait: "w-[min(52vw,15rem)] sm:w-[17rem]",
 };
 
 function PhotoTile({
@@ -198,12 +199,22 @@ export function PhotoMoments() {
       >
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-8 bg-gradient-to-r from-background to-transparent sm:w-12"
+          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-6 bg-gradient-to-r from-background to-transparent sm:w-12"
         />
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-y-0 right-0 z-10 w-8 bg-gradient-to-l from-background to-transparent sm:w-12"
+          className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 bg-gradient-to-l from-background via-background/80 to-transparent sm:w-14"
         />
+        <Button
+          type="button"
+          variant="outline"
+          size="icon"
+          aria-label="Next photos"
+          onClick={() => scrollByDir(1)}
+          className="absolute top-1/2 right-2 z-20 size-8 -translate-y-1/2 border-border/80 bg-background/90 shadow-sm backdrop-blur-sm sm:right-3"
+        >
+          <ChevronRight className="size-4" />
+        </Button>
 
         <ul
           ref={scrollerRef}
@@ -216,7 +227,7 @@ export function PhotoMoments() {
             }
           }}
           onPointerDown={() => pauseAuto(RESUME_MS)}
-          className="flex gap-3 overflow-x-auto px-6 pb-1 [-ms-overflow-style:none] [scrollbar-width:none] sm:gap-4 sm:px-8 lg:px-12 [&::-webkit-scrollbar]:hidden"
+          className="flex gap-3 overflow-x-auto px-6 pb-2 [scrollbar-color:color-mix(in_oklch,var(--color-brand)_35%,transparent)_transparent] [scrollbar-width:thin] sm:gap-4 sm:px-8 sm:pb-1 sm:[-ms-overflow-style:none] sm:[scrollbar-width:none] lg:px-12 sm:[&::-webkit-scrollbar]:hidden"
         >
           {eventPhotos2026.map((photo, index) => (
             <PhotoTile key={photo.src} photo={photo} priority={index < 3} />

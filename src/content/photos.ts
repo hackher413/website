@@ -12,7 +12,8 @@ export type EventPhoto = {
 export const photosIntro = {
   eyebrow: "2026 in the room",
   title: "What the weekend looked like.",
-  description: "Mentors, demos, snacks, and the sticky-note bee - hover to pause.",
+  description:
+    "Mentors, demos, snacks, and the sticky-note bee. Swipe or use the arrows to see more.",
 };
 
 /** Ordered for the homepage strip - strong openers, mixed rhythm, no near-duplicates. */
