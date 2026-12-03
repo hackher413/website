@@ -45,17 +45,17 @@ export default async function ApplicationsDryRunPage({ searchParams }: PageProps
       />
 
       <Section spacing="md" className="pt-4 sm:pt-8">
-        <div className="flex flex-col gap-6">
+        <div className="mx-auto flex max-w-md flex-col items-center gap-6">
           {!hasCookie && params.ready === "1" ? (
             <p
               role="status"
-              className="max-w-xl rounded-lg border border-border bg-muted/40 px-4 py-3 text-sm text-muted-foreground text-pretty"
+              className="w-full rounded-lg border border-border bg-muted/40 px-4 py-3 text-sm text-muted-foreground text-pretty"
             >
               Cookies look blocked in this browser, so submit may stay closed.
               Allow cookies for this site and reopen the link.
             </p>
           ) : (
-            <p className="max-w-xl text-sm text-muted-foreground text-pretty">
+            <p className="w-full text-sm text-muted-foreground text-pretty">
               Public apply CTAs stay closed. This URL unlocks sign-in and
               submit for anyone who has it - do not post it publicly.
             </p>

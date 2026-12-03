@@ -89,7 +89,7 @@ export function buildConfirmationEmail(vars: ApplicantEmailVars): BuiltEmail {
 /** Organizer accepted the application - includes Hive Admit ticket. */
 export function buildAcceptedEmail(vars: ApplicantEmailVars): BuiltEmail {
   const { name, cycleYear, url } = emailBrand;
-  const subject = `You're in! Your ${name} ${cycleYear} Hive Admit`;
+  const subject = "You're in!";
   const ticketUrl = hiveAdmitImageUrl({
     firstName: vars.firstName,
     lastName: vars.lastName,

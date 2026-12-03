@@ -47,7 +47,7 @@ describe("sendApplicationDecisionEmail", () => {
     expect(sendEmail).toHaveBeenCalledWith(
       expect.objectContaining({
         to: target.email,
-        subject: expect.stringContaining("Hive Admit"),
+        subject: "You're in!",
         html: expect.stringContaining("accepted"),
       }),
     );
