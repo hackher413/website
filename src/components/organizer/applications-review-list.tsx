@@ -18,7 +18,7 @@ export type ReviewListItem = {
   school: string;
   levelOfStudy: string;
   flagged: boolean;
-  /** Accepted / Not accepted / Flagged — null means still in the open queue. */
+  /** Accepted / Not accepted / Flagged - null means still in the open queue. */
   reviewLabel: "Accepted" | "Not accepted" | "Flagged" | null;
 };
 

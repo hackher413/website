@@ -43,7 +43,7 @@ function cta(href: string, label: string): string {
 </p>`;
 }
 
-/** Application submitted — confirmation. */
+/** Application submitted - confirmation. */
 export function buildConfirmationEmail(vars: ApplicantEmailVars): BuiltEmail {
   const { name, cycleYear } = emailBrand;
   const subject = `Thanks for applying to ${name} ${cycleYear}`;
@@ -86,7 +86,7 @@ export function buildConfirmationEmail(vars: ApplicantEmailVars): BuiltEmail {
   };
 }
 
-/** Organizer accepted the application — includes Hive Admit ticket. */
+/** Organizer accepted the application - includes Hive Admit ticket. */
 export function buildAcceptedEmail(vars: ApplicantEmailVars): BuiltEmail {
   const { name, cycleYear, url } = emailBrand;
   const subject = `You're in! Your ${name} ${cycleYear} Hive Admit`;
@@ -108,20 +108,20 @@ export function buildAcceptedEmail(vars: ApplicantEmailVars): BuiltEmail {
   const bodyHtml = [
     p(greeting(vars.firstName)),
     p(
-      `Welcome to the hive — you've been <strong>accepted</strong> to <strong>${name} ${cycleYear}</strong>. Here's your Hive Admit:`,
+      `Welcome to the hive - you've been <strong>accepted</strong> to <strong>${name} ${cycleYear}</strong>. Here's your Hive Admit:`,
     ),
     ticketHtml,
     p(
       `${name} ${cycleYear} is <strong>${emailBrand.eventDates}</strong> at UMass Amherst. Next steps (travel, Discord, day-of) will land here and on our site.`,
     ),
     nextStep,
-    p(`We're excited to build with you.<br />— The ${name} Team`),
+    p(`We're excited to build with you.<br />- The ${name} Team`),
   ].join("");
 
   const bodyText = [
     greeting(vars.firstName),
     "",
-    `Welcome to the hive — you've been accepted to ${name} ${cycleYear}.`,
+    `Welcome to the hive - you've been accepted to ${name} ${cycleYear}.`,
     "",
     `Your Hive Admit: ${ticketUrl}`,
     "",
@@ -129,14 +129,14 @@ export function buildAcceptedEmail(vars: ApplicantEmailVars): BuiltEmail {
     vars.statusUrl ? `\nStatus: ${vars.statusUrl}` : `\nWebsite: ${url}`,
     "",
     `We're excited to build with you.`,
-    `— The ${name} Team`,
+    `- The ${name} Team`,
   ].join("\n");
 
   return {
     subject,
     html: wrapEmailHtml({
       title: "Hive Admit",
-      preheader: `You're in for ${name} ${cycleYear} — open for your ticket.`,
+      preheader: `You're in for ${name} ${cycleYear} - open for your ticket.`,
       bodyHtml,
     }),
     text: wrapEmailText(bodyText),
@@ -156,9 +156,9 @@ export function buildDeniedEmail(vars: ApplicantEmailVars): BuiltEmail {
       `Unfortunately we don't have enough space to accept everyone this year, and we weren't able to offer you a spot.`,
     ),
     p(
-      `We hope you'll keep hacking and consider applying again next year — your enthusiasm means a lot to us.`,
+      `We hope you'll keep hacking and consider applying again next year - your enthusiasm means a lot to us.`,
     ),
-    p(`— The ${name} Team`),
+    p(`- The ${name} Team`),
   ].join("");
 
   const bodyText = [
@@ -168,9 +168,9 @@ export function buildDeniedEmail(vars: ApplicantEmailVars): BuiltEmail {
     "",
     `Unfortunately we don't have enough space to accept everyone this year, and we weren't able to offer you a spot.`,
     "",
-    `We hope you'll keep hacking and consider applying again next year — your enthusiasm means a lot to us.`,
+    `We hope you'll keep hacking and consider applying again next year - your enthusiasm means a lot to us.`,
     "",
-    `— The ${name} Team`,
+    `- The ${name} Team`,
   ].join("\n");
 
   return {

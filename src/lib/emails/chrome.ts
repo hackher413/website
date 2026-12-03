@@ -12,9 +12,9 @@ export const emailBrand = {
   /** Cycle the application emails refer to (next event). */
   cycleYear: 2027,
   /** Display date range on Hive Admit + decision copy. */
-  eventDates: "February 27–28, 2027",
+  eventDates: "February 27-28, 2027",
   /** Short form for ticket meta row. */
-  eventDatesShort: "Feb 27–28, 2027",
+  eventDatesShort: "Feb 27-28, 2027",
   url: siteConfig.url,
   /** Human contact inbox (also default Reply-To). */
   contactEmail: siteConfig.social.email.replace(/^mailto:/i, ""),
@@ -79,7 +79,7 @@ export function wrapEmailHtml(input: EmailChromeInput): string {
       <a href="${escapeHtml(emailBrand.url)}" style="color:${brand.brown};">${escapeHtml(emailBrand.url.replace(/^https?:\/\//, ""))}</a>.
     </p>
     <p style="margin:0;font-family:Georgia,'Times New Roman',serif;font-size:12px;line-height:1.5;color:${brand.brown};opacity:0.85;">
-      — The ${escapeHtml(emailBrand.name)} Team
+      - The ${escapeHtml(emailBrand.name)} Team
     </p>
   `;
 
@@ -133,7 +133,7 @@ export function wrapEmailHtml(input: EmailChromeInput): string {
 export function emailFooterText(): string {
   return [
     `Questions? Email ${emailBrand.contactEmail} or visit ${emailBrand.url}.`,
-    `— The ${emailBrand.name} Team`,
+    `- The ${emailBrand.name} Team`,
   ].join("\n");
 }
 

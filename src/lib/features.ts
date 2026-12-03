@@ -5,6 +5,6 @@
  * (`production` | `preview` | `development`). Unset on plain localhost.
  */
 
-/** Sign-in / account UI — localhost + Preview only until applications launch. */
+/** Sign-in / account UI - localhost + Preview only until applications launch. */
 export const authUiEnabled =
   process.env.NEXT_PUBLIC_VERCEL_ENV !== "production";

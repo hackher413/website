@@ -77,9 +77,9 @@ Confirm each inbox receives the message and that Resend Dashboard → Domains sh
 
 ### Vercel Blob notes (resume uploads)
 
-1. Vercel project → **Storage** → create a **Blob** store (Private is fine — resumes are sensitive).
+1. Vercel project → **Storage** → create a **Blob** store (Private is fine - resumes are sensitive).
 2. Connect it to **Development**, **Preview**, and **Production**. If local `vercel env pull` only gets `VERCEL_OIDC_TOKEN` and not `BLOB_READ_WRITE_TOKEN`, Development is missing from the store’s project connection.
-3. Pull secrets: `vercel env pull .env.local` — then **re-add** Neon / Clerk / Resend from the vault if pull overwrote them.
+3. Pull secrets: `vercel env pull .env.local` - then **re-add** Neon / Clerk / Resend from the vault if pull overwrote them.
 4. Uploads go through `/api/resume/upload` (`access: "private"`). View via `/api/resume/file` (auth’d). URL is saved in `applications.resume_url`.
 
 ## Preview verification checklist (task 11)

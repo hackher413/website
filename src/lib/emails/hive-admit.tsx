@@ -6,7 +6,7 @@ import { brand } from "@/lib/design/tokens";
 import { emailBrand } from "@/lib/emails/chrome";
 
 /**
- * Hive Admit — personalized acceptance ticket (PNG via next/og).
+ * Hive Admit - personalized acceptance ticket (PNG via next/og).
  * Unique to Hack(H)er: honeycomb + bee, not an airline boarding pass.
  */
 
@@ -44,7 +44,7 @@ async function loadFonts() {
   ];
 }
 
-/** Flat hex PNG via SVG — Satori clip-path is unreliable. */
+/** Flat hex PNG via SVG - Satori clip-path is unreliable. */
 function hexDataUrl(fill: string, stroke?: string): string {
   const strokeAttr = stroke
     ? `stroke="${stroke}" stroke-width="4"`

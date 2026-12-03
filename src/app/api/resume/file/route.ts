@@ -53,7 +53,7 @@ export async function GET(request: NextRequest) {
   let firstName = byUrl?.firstName;
   let lastName = byUrl?.lastName;
 
-  // Pre-save preview: resume URL not on the row yet — use the signed-in user's draft names.
+  // Pre-save preview: resume URL not on the row yet - use the signed-in user's draft names.
   if ((!firstName || !lastName) && !isOrganizer) {
     const [ownDraft] = await db
       .select({

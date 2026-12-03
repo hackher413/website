@@ -40,7 +40,7 @@ Shared server-only utilities for Applicant and Organizer slices. Prefer these ov
 
 ### Auth (`src/lib/auth.ts`)
 
-Clerk session wiring lives in `src/proxy.ts`. Roles are **not** env vars — set `publicMetadata.role` on each user in Clerk to `attendee` | `organizer` | `admin`.
+Clerk session wiring lives in `src/proxy.ts`. Roles are **not** env vars - set `publicMetadata.role` on each user in Clerk to `attendee` | `organizer` | `admin`.
 
 | Helper | Use when | Behavior |
 | --- | --- | --- |
@@ -72,13 +72,13 @@ import { applications } from "@/db/schema";
 
 ### Email (`src/lib/email.ts` + `src/lib/emails/`)
 
-- `sendEmail({ to, subject, html })` — Resend wrapper (`RESEND_FROM_EMAIL`, optional `RESEND_REPLY_TO`).
+- `sendEmail({ to, subject, html })` - Resend wrapper (`RESEND_FROM_EMAIL`, optional `RESEND_REPLY_TO`).
 - Templates: confirmation, accepted, denied (shared chrome in `src/lib/emails/chrome.ts`). Acceptance embeds Hive Admit via `/api/emails/hive-admit`.
 - Preview without sending (works before public Resend): `npm run email:test -- --preview confirmation`.
 
 ### Server-action conventions
 
 1. Gate with `requireUser()` or `requireOrganizer()`.
-2. Use `db` + schema / map helpers — don’t open a second Neon client.
+2. Use `db` + schema / map helpers - don’t open a second Neon client.
 3. Keep actions next to the feature (`src/app/(site)/apply/actions.ts`, `organizer/apps/actions.ts`).
 4. Never import `db`, `auth`, or email senders from Client Components.
