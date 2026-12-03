@@ -15,7 +15,7 @@ import {
   FieldError,
   FieldLabel,
 } from "@/components/ui/field";
-import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
 import type { ApplicationFormValues } from "@/lib/applications/application-schema";
 import { resumeViewHref } from "@/lib/applications/resume-url";
 
@@ -44,8 +44,10 @@ export function ResumeUploadField({
   helpText,
 }: ResumeUploadFieldProps) {
   const { userId } = useAuth();
+  const fileInputRef = React.useRef<HTMLInputElement>(null);
   const [uploading, setUploading] = React.useState(false);
   const [uploadError, setUploadError] = React.useState<string | null>(null);
+  const [localFileName, setLocalFileName] = React.useState<string | null>(null);
 
   const error = errors.resumeUrl;
   const invalid = Boolean(error) || Boolean(uploadError);
@@ -61,6 +63,7 @@ export function ResumeUploadField({
 
         async function onFileChange(event: React.ChangeEvent<HTMLInputElement>) {
           const file = event.target.files?.[0];
+          // Clear so choosing the same file again still fires change.
           event.target.value = "";
           if (!file) return;
 
@@ -91,6 +94,7 @@ export function ResumeUploadField({
               },
             );
             input.onChange(blob.url);
+            setLocalFileName(file.name);
           } catch (err) {
             const raw =
               err instanceof Error ? err.message : "Upload failed. Try again.";
@@ -105,6 +109,10 @@ export function ResumeUploadField({
           }
         }
 
+        function openFilePicker() {
+          fileInputRef.current?.click();
+        }
+
         return (
           <Field data-invalid={invalid}>
             <FieldLabel htmlFor="resume-file">
@@ -113,7 +121,8 @@ export function ResumeUploadField({
             </FieldLabel>
 
             <div className="flex flex-col gap-3">
-              <Input
+              <input
+                ref={fileInputRef}
                 id="resume-file"
                 type="file"
                 accept="application/pdf,.pdf"
@@ -121,35 +130,61 @@ export function ResumeUploadField({
                 onChange={onFileChange}
                 aria-invalid={invalid}
                 aria-describedby={helpId}
+                className="sr-only"
               />
+
+              {currentUrl ? (
+                <div className="flex flex-col gap-2 rounded-lg border border-input px-3 py-2.5 text-sm">
+                  <p className="text-foreground">
+                    <span className="font-medium">
+                      {localFileName ?? "Resume uploaded"}
+                    </span>
+                  </p>
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                    <a
+                      href={resumeViewHref(currentUrl)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-medium underline underline-offset-2"
+                    >
+                      View PDF
+                    </a>
+                    <button
+                      type="button"
+                      className="text-muted-foreground underline underline-offset-2 hover:text-foreground"
+                      disabled={uploading}
+                      onClick={openFilePicker}
+                    >
+                      Replace
+                    </button>
+                    <button
+                      type="button"
+                      className="text-muted-foreground underline underline-offset-2 hover:text-foreground"
+                      disabled={uploading}
+                      onClick={() => {
+                        input.onChange("");
+                        setLocalFileName(null);
+                        setUploadError(null);
+                      }}
+                    >
+                      Remove
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <Button
+                  type="button"
+                  variant="outline"
+                  disabled={uploading}
+                  onClick={openFilePicker}
+                  aria-invalid={invalid}
+                >
+                  Choose PDF
+                </Button>
+              )}
 
               {uploading ? (
                 <p className="text-sm text-muted-foreground">Uploading…</p>
-              ) : null}
-
-              {currentUrl ? (
-                <p className="text-sm text-foreground">
-                  Current resume:{" "}
-                  <a
-                    href={resumeViewHref(currentUrl)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-medium underline underline-offset-2"
-                  >
-                    View PDF
-                  </a>
-                  {" · "}
-                  <button
-                    type="button"
-                    className="text-muted-foreground underline underline-offset-2 hover:text-foreground"
-                    onClick={() => {
-                      input.onChange("");
-                      setUploadError(null);
-                    }}
-                  >
-                    Remove
-                  </button>
-                </p>
               ) : null}
             </div>
 
