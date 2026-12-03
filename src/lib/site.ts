@@ -18,7 +18,8 @@ export const siteConfig = {
     instagram: "https://www.instagram.com/hackher413/",
     linkedin: "https://www.linkedin.com/company/hackher413/",
     facebook: "https://www.facebook.com/HackHer413/",
-    discord: "https://discord.gg/RkaCr7Y9",
+    /** Empty until the invite is updated; footer hides blank social hrefs. */
+    discord: "",
     email: "mailto:hackher413@gmail.com",
   },
 } as const;

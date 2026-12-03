@@ -19,7 +19,7 @@ const socialLinks = [
   { label: "LinkedIn", href: siteConfig.social.linkedin, Icon: LinkedInIcon },
   { label: "Discord", href: siteConfig.social.discord, Icon: DiscordIcon },
   { label: "Email", href: siteConfig.social.email, Icon: Mail },
-];
+].filter((link) => Boolean(link.href));
 
 export function Footer() {
   const year = new Date().getFullYear();

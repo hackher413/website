@@ -110,10 +110,10 @@ export function Navbar() {
                   overHero
                     ? active
                       ? "text-cream"
-                      : "text-cream hover:text-white"
+                      : "text-cream/65 hover:text-cream"
                     : active
                       ? "text-foreground"
-                      : "text-foreground hover:text-foreground",
+                      : "text-muted-foreground hover:text-foreground",
                 )}
               >
                 {item.title}
