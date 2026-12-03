@@ -190,7 +190,7 @@ describe("organizer detail rendering", () => {
     }
   });
 
-  it.each(["workshopInterest", "hackherTerms", "mlhTerms", "mlhCommunications"] as const)(
+  it.each(["hackherTerms", "mlhTerms", "mlhCommunications"] as const)(
     "reads %s independently of other boolean answers", async (key) => {
       // Several baseline answers are true. Flip one at a time so accidentally
       // rendering a different agreement's value cannot pass on equal fixtures.
@@ -214,7 +214,7 @@ describe("organizer detail rendering", () => {
   it.each([true, false])("keeps all conditional stored answers visible with branches active=%s", async (active) => {
     Object.assign(rows[0].customFields, {
       school: active ? "other" : "smith_college", major: active ? "other" : "computer_science",
-      workshopInterest: active,
+      workshopInterest: active ? "yes" : "no",
     });
     const fields = details(await renderDetail());
     for (const key of ["schoolOther", "majorOther", "workshopDetails"] as const) {
@@ -241,7 +241,7 @@ describe("organizer detail rendering", () => {
   });
 
   it("handles historical empty JSON, arrays, false agreements and unsubmitted records", async () => {
-    rows[0].customFields = { dietaryRestrictions: [], hackherTerms: false, mlhTerms: false, workshopInterest: false };
+    rows[0].customFields = { dietaryRestrictions: [], hackherTerms: false, mlhTerms: false, workshopInterest: "no" };
     rows[0].submittedAt = null;
     rows[0].flagged = false;
     const fields = details(await renderDetail());

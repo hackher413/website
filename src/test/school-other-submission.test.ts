@@ -58,6 +58,9 @@ function formInput(): Record<string, unknown> {
     gender: "non_binary", levelOfStudy: "undergrad", school: "other",
     schoolOther: customSchool, major: "computer_science",
     dietaryRestrictions: ["vegetarian"], tshirtSize: "m",
+    projectType: "software", hasTeam: "looking", howHeard: "friend",
+    race: ["asian"], ethnicity: "not_hispanic_latino", sexuality: "queer",
+    underrepresented: "yes",
     hackherTerms: true, mlhTerms: true,
   };
 }

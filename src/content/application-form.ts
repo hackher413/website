@@ -62,6 +62,42 @@ const genderOptions: ApplicationFieldOption[] = [
   { value: "self_describe", label: "Prefer to self-describe" },
 ];
 
+/** Race categories - multi-select so multiracial applicants can pick more than one. */
+const raceOptions: ApplicationFieldOption[] = [
+  { value: "american_indian_alaska_native", label: "American Indian or Alaska Native" },
+  { value: "asian", label: "Asian" },
+  { value: "black_african_american", label: "Black or African American" },
+  {
+    value: "middle_eastern_north_african",
+    label: "Middle Eastern or North African",
+  },
+  {
+    value: "native_hawaiian_pacific_islander",
+    label: "Native Hawaiian or Other Pacific Islander",
+  },
+  { value: "white", label: "White" },
+  { value: "self_describe", label: "Prefer to self-describe" },
+  { value: "prefer_not", label: "Prefer not to say" },
+];
+
+/** Ethnicity is separate from race (Hispanic / Latino origin). */
+const ethnicityOptions: ApplicationFieldOption[] = [
+  { value: "hispanic_latino", label: "Hispanic or Latino/a/x" },
+  { value: "not_hispanic_latino", label: "Not Hispanic or Latino/a/x" },
+  { value: "prefer_not", label: "Prefer not to say" },
+];
+
+const sexualityOptions: ApplicationFieldOption[] = [
+  { value: "straight", label: "Straight / heterosexual" },
+  { value: "gay", label: "Gay" },
+  { value: "lesbian", label: "Lesbian" },
+  { value: "bisexual", label: "Bisexual" },
+  { value: "queer", label: "Queer" },
+  { value: "asexual", label: "Asexual" },
+  { value: "self_describe", label: "Prefer to self-describe" },
+  { value: "prefer_not", label: "Prefer not to say" },
+];
+
 const levelOfStudyOptions: ApplicationFieldOption[] = [
   { value: "undergrad", label: "Undergraduate" },
   { value: "grad", label: "Graduate" },
@@ -335,29 +371,100 @@ export const applicationFormSections: ApplicationFormSection[] = [
     ],
   },
   {
+    id: "participation",
+    title: "Your hack",
+    fields: [
+      {
+        id: "projectType",
+        label: "Do you want to build a hardware or software project?",
+        type: "select",
+        required: true,
+        storage: "customFields",
+        options: projectTypeOptions,
+        placeholder: "Select one",
+      },
+      {
+        id: "softwareType",
+        label: "What type of software?",
+        type: "select",
+        required: false,
+        storage: "customFields",
+        options: softwareTypeOptions,
+        showWhen: { fieldId: "projectType", equals: "software" },
+        placeholder: "Select one",
+      },
+      {
+        id: "hardwareType",
+        label: "What type of hardware?",
+        type: "select",
+        required: false,
+        storage: "customFields",
+        options: hardwareTypeOptions,
+        showWhen: { fieldId: "projectType", equals: "hardware" },
+        placeholder: "Select one",
+      },
+      {
+        id: "hasTeam",
+        label: "Do you have a team?",
+        type: "select",
+        required: true,
+        storage: "customFields",
+        options: [
+          { value: "yes", label: "Yes" },
+          { value: "no", label: "No" },
+          { value: "looking", label: "Looking for teammates" },
+        ],
+        placeholder: "Select one",
+      },
+      {
+        id: "howHeard",
+        label: "How did you hear about Hack(H)er413?",
+        type: "select",
+        required: true,
+        storage: "customFields",
+        options: hearAboutOptions,
+        placeholder: "Select one",
+      },
+    ],
+  },
+  {
     id: "demographics",
-    title: "Demographics (optional)",
-    description: "Used for aggregate reporting only. Skip anything you prefer not to share.",
+    title: "Demographics",
+    description:
+      "Used for aggregate reporting only. Every question has a prefer-not-to-say option.",
     fields: [
       {
         id: "race",
-        label: "Race / ethnicity",
-        type: "text",
-        required: false,
+        label: "Race",
+        type: "multiselect",
+        required: true,
         storage: "customFields",
+        options: raceOptions,
+        helpText: "Select all that apply.",
+      },
+      {
+        id: "ethnicity",
+        label: "Ethnicity",
+        type: "select",
+        required: true,
+        storage: "customFields",
+        options: ethnicityOptions,
+        placeholder: "Select one",
       },
       {
         id: "sexuality",
         label: "Sexuality",
-        type: "text",
-        required: false,
+        type: "select",
+        required: true,
         storage: "customFields",
+        options: sexualityOptions,
+        placeholder: "Select one",
       },
       {
         id: "underrepresented",
         label: "Do you identify as underrepresented in tech?",
         type: "select",
-        required: false,
+        required: true,
         storage: "customFields",
         options: [
           { value: "yes", label: "Yes" },
@@ -370,13 +477,19 @@ export const applicationFormSections: ApplicationFormSection[] = [
   {
     id: "extras",
     title: "Optional extras",
+    description: "None of these are required - add what you want, or skip the part.",
     fields: [
       {
         id: "workshopInterest",
         label: "Interested in hosting a workshop or talk?",
-        type: "toggle",
+        type: "select",
         required: false,
         storage: "customFields",
+        options: [
+          { value: "yes", label: "Yes" },
+          { value: "no", label: "No" },
+        ],
+        placeholder: "Select one",
       },
       {
         id: "workshopDetails",
@@ -384,53 +497,7 @@ export const applicationFormSections: ApplicationFormSection[] = [
         type: "textarea",
         required: false,
         storage: "customFields",
-        showWhen: { fieldId: "workshopInterest", equals: true },
-      },
-      {
-        id: "projectType",
-        label: "Do you want to build a hardware or software project?",
-        type: "select",
-        required: false,
-        storage: "customFields",
-        options: projectTypeOptions,
-      },
-      {
-        id: "softwareType",
-        label: "What type of software?",
-        type: "select",
-        required: false,
-        storage: "customFields",
-        options: softwareTypeOptions,
-        showWhen: { fieldId: "projectType", equals: "software" },
-      },
-      {
-        id: "hardwareType",
-        label: "What type of hardware?",
-        type: "select",
-        required: false,
-        storage: "customFields",
-        options: hardwareTypeOptions,
-        showWhen: { fieldId: "projectType", equals: "hardware" },
-      },
-      {
-        id: "hasTeam",
-        label: "Do you have a team?",
-        type: "select",
-        required: false,
-        storage: "customFields",
-        options: [
-          { value: "yes", label: "Yes" },
-          { value: "no", label: "No" },
-          { value: "looking", label: "Looking for teammates" },
-        ],
-      },
-      {
-        id: "howHeard",
-        label: "How did you hear about Hack(H)er413?",
-        type: "select",
-        required: false,
-        storage: "customFields",
-        options: hearAboutOptions,
+        showWhen: { fieldId: "workshopInterest", equals: "yes" },
       },
       {
         id: "playlistSong",

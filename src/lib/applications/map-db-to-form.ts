@@ -43,9 +43,30 @@ export function mapApplicationToFormValues(application: {
 
       const key = customKeyFor(field) as keyof ApplicationCustomFields;
       const value = application.customFields?.[key];
-      if (value !== undefined && value !== null) {
-        values[field.id] = value;
+      if (value === undefined || value === null) continue;
+
+      // Legacy free-text race answers become a multiselect array when possible.
+      if (field.type === "multiselect" && typeof value === "string") {
+        const trimmed = value.trim();
+        if (!trimmed) {
+          values[field.id] = [];
+          continue;
+        }
+        const matched =
+          field.options?.find(
+            (option) => option.value === trimmed || option.label === trimmed,
+          )?.value ?? trimmed;
+        values[field.id] = [matched];
+        continue;
       }
+
+      // Legacy workshop toggle booleans map onto the Yes/No select.
+      if (field.id === "workshopInterest" && typeof value === "boolean") {
+        values[field.id] = value ? "yes" : "no";
+        continue;
+      }
+
+      values[field.id] = value;
     }
     return values;
 }

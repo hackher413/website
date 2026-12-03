@@ -31,10 +31,11 @@ export type ApplicationCustomFields = {
   linkedinUrl?: string;
   githubUrl?: string;
   portfolioUrl?: string;
-  race?: string;
+  race?: string[];
+  ethnicity?: string;
   sexuality?: string;
   underrepresented?: string;
-  workshopInterest?: boolean;
+  workshopInterest?: string;
   workshopDetails?: string;
   projectType?: string;
   softwareType?: string;
