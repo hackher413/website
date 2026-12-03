@@ -18,22 +18,31 @@ export const metadata: Metadata = {
 };
 
 type PageProps = {
+  params: Promise<{ rest?: string[] }>;
   searchParams: Promise<{ ready?: string; mode?: string }>;
 };
 
 /**
  * Secret team entry: stamps a dry-run cookie, hosts Clerk sign-in/up, then
  * sends organizers into `/apply/form` while public applications stay closed.
+ *
+ * Catch-all `[[...rest]]` is required so Clerk path routing can land on
+ * `/apply/organizer-test/sso-callback` after Google OAuth (new accounts).
  */
-export default async function ApplicationsDryRunPage({ searchParams }: PageProps) {
+export default async function ApplicationsDryRunPage({
+  params,
+  searchParams,
+}: PageProps) {
   if (!applicationsDryRunEnabled) {
     notFound();
   }
 
-  const params = await searchParams;
+  const { rest } = await params;
+  const query = await searchParams;
   const hasCookie = await isApplicationsDryRunSession();
+  const isClerkInternalPath = Boolean(rest?.length);
 
-  if (!hasCookie && params.ready !== "1") {
+  if (!hasCookie && query.ready !== "1" && !isClerkInternalPath) {
     redirect(`${applicationsDryRunHref}/claim`);
   }
 
@@ -46,7 +55,7 @@ export default async function ApplicationsDryRunPage({ searchParams }: PageProps
 
       <Section spacing="md" className="pt-4 sm:pt-8">
         <div className="mx-auto flex max-w-md flex-col items-center gap-6">
-          {!hasCookie && params.ready === "1" ? (
+          {!hasCookie && query.ready === "1" ? (
             <p
               role="status"
               className="w-full rounded-lg border border-border bg-muted/40 px-4 py-3 text-sm text-muted-foreground text-pretty"
