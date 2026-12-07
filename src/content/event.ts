@@ -19,7 +19,7 @@ export const event = {
    * then set `false` so the hero uses the live dates line (CTAs still come
    * from applyStatus).
    */
-  isConcluded: true,
+  isConcluded: false,
   concludedMessage:
     "February 27-28, 2027 at UMass Amherst - open to all. Applications open soon.",
 } as const;

@@ -5,15 +5,14 @@
  * (`production` | `preview` | `development`). Unset on plain localhost.
  */
 
-/** Sign-in / account UI - localhost + Preview only until applications launch. */
-export const authUiEnabled =
-  process.env.NEXT_PUBLIC_VERCEL_ENV !== "production";
+/** Sign-in / account UI - enabled for public applications launch. */
+export const authUiEnabled = true;
 
 /**
  * Temporary team dry-run: secret URL unlocks auth pages + apply submit without
  * flipping `APPLICATIONS_OPEN`. Teardown before public launch: set to `false`.
  */
-export const applicationsDryRunEnabled = true;
+export const applicationsDryRunEnabled = false;
 
 /** Obscure path segment under `/apply`. Share only with the organizing team. */
 export const applicationsDryRunSlug = "organizer-test";

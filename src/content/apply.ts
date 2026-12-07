@@ -10,7 +10,7 @@
  */
 
 /** Single switch for CTAs, form, and server submit. Keep false until launch day. */
-const APPLICATIONS_OPEN = false;
+const APPLICATIONS_OPEN = true;
 
 const closedDeadline =
   "Applications for Hack(H)er413 2027 open soon. Join the list and we'll email you when they do.";
