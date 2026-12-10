@@ -390,28 +390,29 @@ export function ApplyForm({
     goToStep(Math.max(stepIndex - 1, 0));
   }, [goToStep, stepIndex]);
 
-  const submit = handleSubmit(
-    async (values) => {
-      setSubmitError(null);
-      try {
-        await onSubmit?.(values);
-      } catch (error) {
-        if (isNextRedirectError(error)) {
-          throw error;
+  const submit = (event: React.FormEvent<HTMLFormElement>) =>
+    handleSubmit(
+      async (values) => {
+        setSubmitError(null);
+        try {
+          await onSubmit?.(values);
+        } catch (error) {
+          if (isNextRedirectError(error)) {
+            throw error;
+          }
+          setSubmitError(getErrorMessage(error));
         }
-        setSubmitError(getErrorMessage(error));
-      }
-    },
-    (validationErrors) => {
-      const firstErrorId = Object.keys(validationErrors)[0];
-      if (!firstErrorId) return;
-      const errorStep = stepIndexForField(firstErrorId);
-      if (errorStep >= 0 && errorStep !== stepIndex) {
-        goToStep(errorStep);
-      }
-      setSubmitError("Fix the highlighted fields, then submit again.");
-    },
-  );
+      },
+      (validationErrors) => {
+        const firstErrorId = Object.keys(validationErrors)[0];
+        if (!firstErrorId) return;
+        const errorStep = stepIndexForField(firstErrorId);
+        if (errorStep >= 0 && errorStep !== stepIndex) {
+          goToStep(errorStep);
+        }
+        setSubmitError("Fix the highlighted fields, then submit again.");
+      },
+    )(event);
 
   return (
     <form

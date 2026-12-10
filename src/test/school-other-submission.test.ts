@@ -81,7 +81,10 @@ beforeEach(() => {
   boundary.select.mockReturnValue({
     from: vi.fn().mockReturnValue({ where: boundary.selectWhere }),
   });
-  boundary.selectWhere.mockReturnValue({ limit: boundary.limit });
+  boundary.selectWhere.mockReturnValue({
+    limit: boundary.limit,
+    orderBy: vi.fn(async () => [{ id: saved.id }]),
+  });
   boundary.limit.mockImplementation(async () => [structuredClone(saved)]);
   boundary.update.mockReturnValue({ set: boundary.set });
   boundary.set.mockReturnValue({ where: boundary.updateWhere });
@@ -134,7 +137,7 @@ async function submitAndReadAsOrganizer(input: Record<string, unknown>) {
   const html = renderToStaticMarkup(await DetailPage({
     params: Promise.resolve({ id: saved.id }),
   }));
-  expect(boundary.select).toHaveBeenCalledTimes(readsBefore + 1);
+  expect(boundary.select).toHaveBeenCalledTimes(readsBefore + 2);
   return html;
 }
 
