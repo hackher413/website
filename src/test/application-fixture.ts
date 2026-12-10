@@ -35,6 +35,8 @@ export function applicationFixture(overrides: Partial<Application> = {}): Applic
     statusUpdatedAt: new Date("2026-10-22T18:45:00Z"),
     flaggedBy: "user_reviewer",
     flaggedAt: new Date("2026-10-22T18:45:00Z"),
+    checkedInAt: null,
+    checkedInBy: null,
     customFields: structuredClone(fullAnswers), ...overrides,
   };
 }
@@ -52,6 +54,8 @@ export const expectedColumns = {
   statusUpdatedBy: ["Status updated by", "user_reviewer"],
   flaggedAt: ["Flagged at", "Oct 22, 2026, 2:45 PM (America/New_York)"],
   flaggedBy: ["Flagged by", "user_reviewer"],
+  checkedInAt: ["Checked in", "Not provided"],
+  checkedInBy: ["Checked in by", "Not provided"],
 } satisfies Record<Exclude<keyof Application, "customFields">, [string, string]>;
 
 // Explicit product expectations, not a call to the production value formatter.

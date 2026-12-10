@@ -25,3 +25,6 @@ export const applicationsDryRunCookieValue = "1";
 
 /** Auth routes work on production while the dry-run window is open. */
 export const authRoutesEnabled = authUiEnabled || applicationsDryRunEnabled;
+
+/** Hardware inventory & checkout module (attendee catalog + organizer desk). */
+export const hardwareCheckoutEnabled = true;

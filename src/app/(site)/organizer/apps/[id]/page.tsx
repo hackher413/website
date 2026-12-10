@@ -322,6 +322,12 @@ export default async function OrganizerAppDetailPage({
               <DetailField label="Flagged by">
                 {formatApplicationValue(app.flaggedBy)}
               </DetailField>
+              <DetailField label="Checked in">
+                <Timestamp value={app.checkedInAt} empty="Not provided" />
+              </DetailField>
+              <DetailField label="Checked in by">
+                {formatApplicationValue(app.checkedInBy)}
+              </DetailField>
               <DetailField label="Application ID">{app.id}</DetailField>
               <DetailField label="Clerk user ID">{app.clerkUserId}</DetailField>
             </dl>
