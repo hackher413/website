@@ -398,18 +398,12 @@ export function HardwareInventoryManager({
                 ) : (
                   <tr key={item.id}>
                     <td className="py-2.5 pr-4 font-medium text-foreground">
-                      {item.link ? (
-                        <a
-                          href={item.link}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="underline decoration-border underline-offset-4 hover:decoration-foreground"
-                        >
-                          {item.name}
-                        </a>
-                      ) : (
-                        item.name
-                      )}
+                      <Link
+                        href={`/hardware/${item.id}`}
+                        className="underline decoration-border underline-offset-4 hover:decoration-foreground"
+                      >
+                        {item.name}
+                      </Link>
                     </td>
                     <td className="py-2.5 pr-4 text-muted-foreground">{item.category}</td>
                     <td className="py-2.5 pr-4 tabular-nums text-muted-foreground">

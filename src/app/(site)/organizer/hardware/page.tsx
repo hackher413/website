@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { fetchHardwareInventory } from "@/app/(site)/organizer/hardware/actions";
 import { PageHeader } from "@/components/content";
 import { Section } from "@/components/layout";
+import { HardwareCheckoutDesk } from "@/components/organizer/hardware-checkout-desk";
 import { HardwareInventoryManager } from "@/components/organizer/hardware-inventory-manager";
 import { requireOrganizer } from "@/lib/auth";
 import { hardwareCheckoutEnabled } from "@/lib/features";
@@ -48,15 +49,18 @@ export default async function OrganizerHardwarePage({ searchParams }: PageProps)
       />
 
       <Section spacing="md" className="pt-4 sm:pt-8">
-        <HardwareInventoryManager
-          items={items}
-          categories={categories}
-          bins={bins}
-          initialQuery={query}
-          initialCategory={category}
-          initialBin={bin}
-          isAdmin={role === "admin"}
-        />
+        <div className="flex flex-col gap-10">
+          <HardwareCheckoutDesk items={items} />
+          <HardwareInventoryManager
+            items={items}
+            categories={categories}
+            bins={bins}
+            initialQuery={query}
+            initialCategory={category}
+            initialBin={bin}
+            isAdmin={role === "admin"}
+          />
+        </div>
       </Section>
     </>
   );
