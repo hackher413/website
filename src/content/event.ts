@@ -15,9 +15,9 @@ export const event = {
   },
   cost: "Free to attend",
   /**
-   * Pre-open / between-cycle hero copy. Keep `true` until applications launch,
-   * then set `false` so the hero uses the live dates line (CTAs still come
-   * from applyStatus).
+   * Live cycle vs. between-cycle hero copy. `false` while the current cycle is
+   * active (hero shows the live dates line); set `true` after the event ends
+   * until the next cycle opens.
    */
   isConcluded: false,
   concludedMessage:

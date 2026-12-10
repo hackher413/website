@@ -1,15 +1,15 @@
 /**
  * Apply-page content + open/closed toggle shared by marketing CTAs and the form.
  *
- * Launch flip: set `APPLICATIONS_OPEN` to `true` (and enable production auth in
- * `src/lib/features.ts`). Optionally set `event.isConcluded` to `false` in
- * `src/content/event.ts` so the hero uses the live dates line.
+ * Applications are currently live (`APPLICATIONS_OPEN = true`).
+ * Between cycles, flip `APPLICATIONS_OPEN` to `false` (and set `event.isConcluded`
+ * to `true` in `src/content/event.ts`) to switch CTAs back to the mailing list.
  *
- * Team dry-run (no public launch): see `applicationsDryRunEnabled` in
+ * Team dry-run (before public launch): see `applicationsDryRunEnabled` in
  * `src/lib/features.ts` and share `/apply/organizer-test` privately.
  */
 
-/** Single switch for CTAs, form, and server submit. Keep false until launch day. */
+/** Single switch for CTAs, form, and server submit. */
 const APPLICATIONS_OPEN = true;
 
 const closedDeadline =

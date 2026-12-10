@@ -9,8 +9,9 @@
 export const authUiEnabled = true;
 
 /**
- * Temporary team dry-run: secret URL unlocks auth pages + apply submit without
- * flipping `APPLICATIONS_OPEN`. Teardown before public launch: set to `false`.
+ * Pre-launch team dry-run: when `true`, an obscure URL unlocks auth pages +
+ * apply submit while `APPLICATIONS_OPEN` is `false`. Keep `false` once
+ * applications are publicly live.
  */
 export const applicationsDryRunEnabled = false;
 
