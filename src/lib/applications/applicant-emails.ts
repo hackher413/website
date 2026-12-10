@@ -9,6 +9,7 @@ import { siteConfig } from "@/lib/site";
 
 /** Fields needed to address confirmation / decision mail. */
 export type ApplicantMailTarget = {
+  id?: string;
   email: string;
   firstName: string;
   lastName?: string | null;
@@ -21,6 +22,7 @@ function mailVars(target: ApplicantMailTarget) {
     firstName: target.firstName,
     lastName: target.lastName?.trim() || undefined,
     statusUrl,
+    applicationId: target.id,
   };
 }
 

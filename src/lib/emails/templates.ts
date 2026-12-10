@@ -26,6 +26,8 @@ export type ApplicantEmailVars = {
   lastName?: string;
   /** Optional CTA (e.g. status page or RSVP). */
   statusUrl?: string;
+  /** Application UUID encoded as the check-in QR on the Hive Admit ticket. */
+  applicationId?: string;
 };
 
 function greeting(firstName: string): string {
@@ -93,6 +95,7 @@ export function buildAcceptedEmail(vars: ApplicantEmailVars): BuiltEmail {
   const ticketUrl = hiveAdmitImageUrl({
     firstName: vars.firstName,
     lastName: vars.lastName,
+    code: vars.applicationId,
   });
   const linkHref = vars.statusUrl || url;
   const nextStep = vars.statusUrl

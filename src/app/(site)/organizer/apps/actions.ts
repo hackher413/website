@@ -170,6 +170,7 @@ export async function bulkUpdateApplicationStatus(
 
   const recipients = await db
     .select({
+      id: applications.id,
       email: applications.email,
       firstName: applications.firstName,
       lastName: applications.lastName,

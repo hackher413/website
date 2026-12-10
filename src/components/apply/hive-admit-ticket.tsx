@@ -13,6 +13,8 @@ export type HiveAdmitTicketProps = {
   role?: string;
   /** When true, skip entrance and show the settled ticket. */
   preferReducedMotion?: boolean;
+  /** Check-in QR code (PNG data URL). Replaces the stamp on the stub when set. */
+  qrDataUrl?: string;
   className?: string;
 };
 
@@ -25,6 +27,7 @@ export function HiveAdmitTicket({
   lastName,
   role = "Hacker",
   preferReducedMotion = false,
+  qrDataUrl,
   className,
 }: HiveAdmitTicketProps) {
   const [playId, setPlayId] = React.useState(0);
@@ -136,6 +139,7 @@ export function HiveAdmitTicket({
               className={cn(
                 "relative flex size-[7.5rem] items-center justify-center",
                 !preferReducedMotion && "animate-hive-admit-stamp",
+                qrDataUrl && "hidden",
               )}
             >
               <svg
@@ -164,6 +168,21 @@ export function HiveAdmitTicket({
                 </span>
               </div>
             </div>
+            {qrDataUrl ? (
+              <div className="flex flex-col items-center gap-2">
+                <Image
+                  src={qrDataUrl}
+                  alt="Check-in QR code"
+                  width={144}
+                  height={144}
+                  unoptimized
+                  className="size-36 rounded-lg bg-white p-2 shadow-sm"
+                />
+                <span className="whitespace-nowrap text-[0.65rem] font-bold tracking-[0.2em] text-brand/60">
+                  SHOW AT CHECK-IN
+                </span>
+              </div>
+            ) : null}
             <div className="flex flex-col items-center gap-0.5 text-center">
               <span className="text-[0.65rem] font-bold tracking-[0.28em] text-brand/60">
                 KEEP THIS

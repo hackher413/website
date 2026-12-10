@@ -2,6 +2,7 @@ import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 
+import { checkInQrDataUrl } from "@/lib/check-in/qr-code";
 import { brand } from "@/lib/design/tokens";
 import { emailBrand } from "@/lib/emails/chrome";
 
@@ -17,6 +18,8 @@ export type HiveAdmitVars = {
   lastName?: string;
   /** Optional short role line, e.g. "Hacker". */
   role?: string;
+  /** Check-in code (application UUID). Renders a QR code on the stub when set. */
+  code?: string;
 };
 
 function displayName(vars: HiveAdmitVars): string {
@@ -59,6 +62,7 @@ export function hiveAdmitImageUrl(vars: HiveAdmitVars): string {
   params.set("firstName", vars.firstName.trim() || "Hacker");
   if (vars.lastName?.trim()) params.set("lastName", vars.lastName.trim());
   if (vars.role?.trim()) params.set("role", vars.role.trim());
+  if (vars.code?.trim()) params.set("code", vars.code.trim());
   return `${emailBrand.url}/api/emails/hive-admit?${params.toString()}`;
 }
 
@@ -117,7 +121,11 @@ export async function renderHiveAdmitTicket(
   const { espresso, cream, honey, brown, gold, sky, honeySoft } = brand;
   const name = displayName(vars).toUpperCase();
   const role = (vars.role?.trim() || "Hacker").toUpperCase();
-  const [beeSrc, fonts] = await Promise.all([loadBeeDataUrl(), loadFonts()]);
+  const [beeSrc, fonts, qrSrc] = await Promise.all([
+    loadBeeDataUrl(),
+    loadFonts(),
+    vars.code ? checkInQrDataUrl(vars.code) : Promise.resolve(undefined),
+  ]);
   const year = String(emailBrand.cycleYear);
   const stampHex = hexDataUrl(honey, gold);
 
@@ -383,57 +391,97 @@ export async function renderHiveAdmitTicket(
               flexDirection: "column",
               alignItems: "center",
               justifyContent: "center",
-              gap: 14,
+              gap: 12,
               background: honeySoft,
-              padding: "28px 20px",
+              padding: "24px 16px",
             }}
           >
-            <div
-              style={{
-                width: 140,
-                height: 154,
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                position: "relative",
-              }}
-            >
-              <img
-                src={stampHex}
-                width={140}
-                height={154}
-                alt=""
-                style={{ position: "absolute", inset: 0 }}
-              />
+            {qrSrc ? (
               <div
                 style={{
                   display: "flex",
                   flexDirection: "column",
                   alignItems: "center",
-                  gap: 4,
+                  gap: 10,
+                }}
+              >
+                <div
+                  style={{
+                    display: "flex",
+                    padding: 10,
+                    borderRadius: 12,
+                    background: "#ffffff",
+                  }}
+                >
+                  <img
+                    src={qrSrc}
+                    width={156}
+                    height={156}
+                    alt="Check-in QR code"
+                  />
+                </div>
+                <div
+                  style={{
+                    display: "flex",
+                    fontSize: 11,
+                    fontWeight: 700,
+                    letterSpacing: 2,
+                    color: brown,
+                    opacity: 0.7,
+                    whiteSpace: "nowrap",
+                  }}
+                >
+                  SHOW AT CHECK-IN
+                </div>
+              </div>
+            ) : (
+              <div
+                style={{
+                  width: 140,
+                  height: 154,
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
                   position: "relative",
                 }}
               >
                 <img
-                  src={beeSrc}
-                  width={36}
-                  height={36}
+                  src={stampHex}
+                  width={140}
+                  height={154}
                   alt=""
-                  style={{ objectFit: "contain" }}
+                  style={{ position: "absolute", inset: 0 }}
                 />
                 <div
                   style={{
                     display: "flex",
-                    fontSize: 28,
-                    fontWeight: 700,
-                    color: espresso,
-                    letterSpacing: 1,
+                    flexDirection: "column",
+                    alignItems: "center",
+                    gap: 4,
+                    position: "relative",
                   }}
                 >
-                  IN
+                  <img
+                    src={beeSrc}
+                    width={36}
+                    height={36}
+                    alt=""
+                    style={{ objectFit: "contain" }}
+                  />
+                  <div
+                    style={{
+                      display: "flex",
+                      fontSize: 28,
+                      fontWeight: 700,
+                      color: espresso,
+                      letterSpacing: 1,
+                    }}
+                  >
+                    IN
+                  </div>
                 </div>
               </div>
-            </div>
+            )}
             <div
               style={{
                 display: "flex",

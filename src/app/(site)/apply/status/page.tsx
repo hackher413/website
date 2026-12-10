@@ -103,7 +103,7 @@ export default async function ApplyStatusPage() {
             </div>
           </dl>
 
-          {status === "accepted" ? (
+          {status === "accepted" && application ? (
             <HiveAdmitTicket firstName={firstName} lastName={lastName} />
           ) : null}
 
